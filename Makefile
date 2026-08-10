@@ -7,12 +7,14 @@ RING_BUFFER_TEST := test_ring_buffer
 COMMAND_PARSER_TEST := test_command_parser
 DEVICE_FSM_TEST := test_device_fsm
 BIT_UTILS_TEST := test_bit_utils
+CHECKSUM_TEST := test_checksum
 
 TEST_TARGETS := \
         $(RING_BUFFER_TEST) \
         $(COMMAND_PARSER_TEST) \
         $(DEVICE_FSM_TEST) \
-        $(BIT_UTILS_TEST)
+        $(BIT_UTILS_TEST) \
+        $(CHECKSUM_TEST)
 
 .PHONY: all test clean
 
@@ -54,11 +56,21 @@ $(BIT_UTILS_TEST): \
         tests/test_bit_utils.c \
         -o $(BIT_UTILS_TEST)
 
+$(CHECKSUM_TEST): \
+        src/checksum.c \
+        tests/test_checksum.c \
+        include/checksum.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) \
+        src/checksum.c \
+        tests/test_checksum.c \
+        -o $(CHECKSUM_TEST)
+
 test: $(TEST_TARGETS)
 	./$(RING_BUFFER_TEST)
 	./$(COMMAND_PARSER_TEST)
 	./$(DEVICE_FSM_TEST)
 	./$(BIT_UTILS_TEST)
+	./$(CHECKSUM_TEST)
 
 clean:
 	rm -f $(TEST_TARGETS)

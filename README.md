@@ -66,22 +66,41 @@ toggling, and testing individual bits.
 - Fixed-width `uint8_t` operations
 - Unit tests covering normal and invalid inputs
 
+## Checksum
+
+An 8-bit additive checksum component for detecting changes or corruption in
+byte-oriented data.
+
+### Features
+
+- Additive checksum calculation over byte buffers
+- Fixed-width `uint8_t` result
+- Natural 8-bit wraparound behavior
+- Read-only input using `const`
+- Explicit buffer length
+- Null-pointer validation
+- Zero-length input handling
+- Unit tests covering normal, wraparound, and invalid inputs
+
 ## Project Structure
 
 ```text
 embedded-c-core/
 ├── include/
 │   ├── bit_utils.h
+│   ├── checksum.h
 │   ├── command_parser.h
 │   ├── device_fsm.h
 │   └── ring_buffer.h
 ├── src/
 │   ├── bit_utils.c
+│   ├── checksum.c
 │   ├── command_parser.c
 │   ├── device_fsm.c
 │   └── ring_buffer.c
 ├── tests/
 │   ├── test_bit_utils.c
+│   ├── test_checksum.c
 │   ├── test_command_parser.c
 │   ├── test_device_fsm.c
 │   └── test_ring_buffer.c
@@ -109,6 +128,7 @@ All ring buffer tests passed.
 All command parser tests passed.
 All device FSM tests passed.
 All bit utils tests passed.
+All checksum tests passed.
 ```
 
 ## Clean Build Files
@@ -201,6 +221,14 @@ bool bit_is_set(
     uint8_t bit
 );
 ```
+## Checksum API
+
+```c
+uint8_t checksum8(
+    const uint8_t *data,
+    size_t length
+);
+```
 
 ## Concepts Demonstrated
 
@@ -229,3 +257,9 @@ bool bit_is_set(
 - Left-shift operations
 - Set, clear, toggle, and test bit operations
 - Invalid bit-index handling
+- Additive checksum calculation
+- Byte-buffer processing
+- Read-only buffers using const
+- Pointer-and-length APIs
+- Unsigned 8-bit wraparound
+- Data-integrity error detection
