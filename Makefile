@@ -8,13 +8,15 @@ COMMAND_PARSER_TEST := test_command_parser
 DEVICE_FSM_TEST := test_device_fsm
 BIT_UTILS_TEST := test_bit_utils
 CHECKSUM_TEST := test_checksum
+CRC8_TEST := test_crc8
 
 TEST_TARGETS := \
         $(RING_BUFFER_TEST) \
         $(COMMAND_PARSER_TEST) \
         $(DEVICE_FSM_TEST) \
         $(BIT_UTILS_TEST) \
-        $(CHECKSUM_TEST)
+        $(CHECKSUM_TEST) \
+	$(CRC8_TEST)
 
 .PHONY: all test clean
 
@@ -65,12 +67,22 @@ $(CHECKSUM_TEST): \
         tests/test_checksum.c \
         -o $(CHECKSUM_TEST)
 
+$(CRC8_TEST): \
+        src/crc8.c \
+        tests/test_crc8.c \
+        include/crc8.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) \
+        src/crc8.c \
+        tests/test_crc8.c \
+        -o $(CRC8_TEST)
+
 test: $(TEST_TARGETS)
 	./$(RING_BUFFER_TEST)
 	./$(COMMAND_PARSER_TEST)
 	./$(DEVICE_FSM_TEST)
 	./$(BIT_UTILS_TEST)
 	./$(CHECKSUM_TEST)
+	./$(CRC8_TEST)
 
 clean:
 	rm -f $(TEST_TARGETS)

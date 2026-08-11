@@ -82,6 +82,23 @@ byte-oriented data.
 - Zero-length input handling
 - Unit tests covering normal, wraparound, and invalid inputs
 
+## CRC-8
+
+A CRC-8 error-detection component using polynomial `0x07` to detect data
+corruption in byte-oriented communication.
+
+### Features
+
+- CRC-8 calculation over byte buffers
+- Polynomial `0x07`
+- Bit-by-bit processing using shifts and XOR
+- MSB testing with bit masks
+- Read-only input using `const`
+- Explicit buffer length
+- Null-pointer validation
+- Zero-length input handling
+- Unit tests covering known CRC values and invalid inputs
+
 ## Project Structure
 
 ```text
@@ -90,18 +107,21 @@ embedded-c-core/
 │   ├── bit_utils.h
 │   ├── checksum.h
 │   ├── command_parser.h
+│   ├── crc8.h
 │   ├── device_fsm.h
 │   └── ring_buffer.h
 ├── src/
 │   ├── bit_utils.c
 │   ├── checksum.c
 │   ├── command_parser.c
+│   ├── crc8.c
 │   ├── device_fsm.c
 │   └── ring_buffer.c
 ├── tests/
 │   ├── test_bit_utils.c
 │   ├── test_checksum.c
 │   ├── test_command_parser.c
+│   ├── test_crc8.c
 │   ├── test_device_fsm.c
 │   └── test_ring_buffer.c
 ├── Makefile
@@ -129,6 +149,7 @@ All command parser tests passed.
 All device FSM tests passed.
 All bit utils tests passed.
 All checksum tests passed.
+All CRC-8 tests passed.
 ```
 
 ## Clean Build Files
@@ -229,6 +250,14 @@ uint8_t checksum8(
     size_t length
 );
 ```
+## CRC-8 API
+
+```c
+uint8_t crc8(
+    const uint8_t *data,
+    size_t length
+);
+```
 
 ## Concepts Demonstrated
 
@@ -263,3 +292,8 @@ uint8_t checksum8(
 - Pointer-and-length APIs
 - Unsigned 8-bit wraparound
 - Data-integrity error detection
+- CRC-8 error detection
+- Polynomial-based data integrity checks
+- MSB testing using bit masks
+- Bit-by-bit CRC processing
+- XOR and left-shift based algorithms
