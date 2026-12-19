@@ -45,6 +45,15 @@ make -C Orion-UNO-LED on
 make -C Orion-UNO-LED blink
 ```
 
+### Guides and downloads
+
+- [Technical interview guide (PDF)](docs/Orion-Technical-Interview.pdf)
+- [Interactive study guide (HTML)](docs/Orion-Study-Lab.html) — download and open locally in a browser.
+- [Standalone Project Orion package (ZIP)](docs/Project-Orion-SQL.zip) — the original
+  package includes its own Makefile, sample data and Hebrew guide. The standalone
+  package places the library in `embedded-c-core/`. In this repository the library
+  is at the root.
+
 ## Ring Buffer
 
 The first component is a fixed-capacity byte ring buffer implemented without
@@ -146,6 +155,7 @@ corruption in byte-oriented communication.
 ```text
 embedded-c-core/
 ├── demo/             # Host logger, importer and SQL
+├── docs/             # Guides and standalone package
 ├── examples/         # Sample CSV, SQLite database and report
 ├── Orion-UNO-LED/    # Independent AVR firmware examples
 ├── include/

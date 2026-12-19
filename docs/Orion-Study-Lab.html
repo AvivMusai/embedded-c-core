@@ -1,0 +1,1897 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orion | Technical interview guide</title><style>*{box-sizing:border-box}html{scroll-padding-top:75px}body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;line-height:1.65;color:#19394d;background:#f6f9f9}
+:root{--ink:#09293f;--teal:#00695e;--dim:#4a6375;--line:#d3e1e4}a{color:var(--teal);text-underline-offset:4px}button,select,input{font:inherit;font-size:.93rem;max-width:100%;color:var(--ink);background:white;border:1px solid #89acae;border-radius:6px;padding:7px 10px;cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--teal);color:white}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d76b16;outline-offset:3px}header{height:60px;background:var(--ink);color:#fff;display:flex;align-items:center;padding:0 max(4%,(100% - 1190px)/2);gap:20px;position:sticky;top:0;z-index:3}header a{color:#b8f9ed;font-size:14px;text-decoration:none}header strong{font-family:monospace;font-size:18px;letter-spacing:2px}header span{margin-right:auto;font-size:14px;color:#d0ddeb}#toggle{display:none}nav{display:flex;flex-direction:column;padding:24px 12px 30px 0;position:sticky;top:60px;height:calc(100dvh - 60px);overflow:auto}nav strong,small{letter-spacing:1.4px;text-transform:uppercase;font:700 12px/1.5 ui-monospace,monospace;color:var(--teal)}nav strong{margin:0 0 11px 10px}nav a{display:flex;gap:10px;align-items:baseline;color:var(--dim);text-decoration:none;font-size:13.4px;line-height:1.35;padding:7px 10px;border-radius:4px}nav b{font:12px monospace;color:var(--teal)}nav a:hover,nav a.active{background:#dfefed;color:var(--ink)}.wrap{display:grid;grid-template-columns:284px minmax(0,1fr);max-width:1190px;margin:auto;padding:0 14px;gap:12px}section{background:#fff;padding:38px clamp(21px,4vw,55px);border:1px solid #dee7e9;border-radius:8px;margin:18px 0 22px;box-shadow:0 3px 7px #14373e04}section h2{font-size:clamp(29px,3.6vw,40px);line-height:1.13;color:var(--ink);letter-spacing:-1.3px;margin:12px 0}h3,h4{line-height:1.31}h3{color:var(--ink);font-size:21px;margin:27px 0 9px}h4{margin:8px 0;color:var(--teal);font-size:19px}p{margin:12px 0}p.lead{color:var(--dim);margin:9px 0 24px}pre,code,figcaption{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}code{font-size:.94em;color:#0a615a;background:#edf5f5;border-radius:3px;padding:1px 3px;overflow-wrap:anywhere}blockquote{border-left:4px solid var(--teal);background:#e9f6f3;padding:15px 19px;margin:7px 0;font-weight:500}aside{border-left:4px solid #ae5814;background:#fff4e5;padding:14px 18px;margin:22px 0 10px}aside b{display:block;color:#863e0c;font-size:.94rem}figure,details.file pre{border-radius:6px;background:var(--ink);margin:15px 0;color:#eef9fc}figcaption{color:#99ead9;font-size:13px;padding:12px 16px 0;overflow-wrap:anywhere}pre{font-size:14px;line-height:1.6;padding:10px 16px 17px;margin:0;max-width:100%;white-space:pre;overflow:auto;tab-size:4}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}th{background:var(--ink);color:white}th,td{text-align:left;padding:9px 12px;vertical-align:top}tr:nth-child(even){background:#eff5f7}tr.reject td{background:#fff1df;color:#8c3811;font-weight:600}.scroll{overflow-x:auto;margin:16px 0;border:1px solid #e4ebef;border-radius:5px}.pair{display:grid;grid-template-columns:156px 1fr;gap:10px;border-top:1px solid var(--line);padding:12px 0}.pair b{color:var(--teal);font-size:15px}.pair div{min-width:0}.next{display:block;text-align:right;border-top:1px solid var(--line);margin-top:26px;padding-top:15px;font-size:15px;text-decoration:none;font-weight:600}
+summary{cursor:pointer;overflow-wrap:anywhere;color:var(--teal);font-weight:600}.file summary{font:14px/1.7 monospace}.files h3{font-size:16px}details{padding:9px 0;border-bottom:1px solid var(--line)}.qa summary{font-weight:700;color:var(--ink);font-size:17px}.qa{padding:16px 0}.ref{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:15px}.lab{background:#f0f8f7;border:1px solid #bfdfdb;padding:19px 22px;margin-top:25px;border-radius:6px}.lab h3{margin:6px 0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.row button,.row input,.row select{height:42px;font-size:15px}label{display:block;font-size:14px;color:var(--dim)}label input,label select{display:block;margin-top:4px}.lab table{background:white}.lab td{font-family:monospace;white-space:nowrap}.lab .tag{font:600 17px monospace;color:#005950}.lab mark{background:#ffdfad;color:#743508;padding:0 1px}.lab figure pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:970px){.wrap{display:block;max-width:820px}nav{display:none}nav.open{display:flex;position:fixed;left:0;top:60px;background:white;z-index:4;width:min(360px,96vw);padding-left:18px;box-shadow:0 12px 40px #09293f40}nav a{font-size:15px;padding:10px}#toggle{display:block;font-size:14px;background:#194456;color:#fff;border-color:#478183}header{gap:15px}}@media(max-width:710px){header{gap:12px;padding:0 12px}header strong{font-size:14px;margin-right:auto}header a,#toggle{font-size:13px}header span{display:none}section{margin:9px 0 12px;padding:22px 15px;border-radius:4px}body{font-size:15.6px}.wrap{padding:0 5px}.pair{display:block}.pair b{display:block;margin-bottom:5px}pre{font-size:13px}h3{font-size:19px}h4{font-size:17px}.lab{padding:12px}td,th{padding:8px}.lab pre{font-size:12px}#steps button{padding:6px 10px}nav.open{padding-bottom:80px}}@media(max-width:710px){figure pre{white-space:pre-wrap;overflow-wrap:anywhere}}@media(max-width:362px){header a:nth-of-type(2){display:none}}
+</style></head><body>
+<header><strong>ORION</strong><span>Technical interview guide</span><a href="#p03">Bit lab</a><a href="#p08">AVR</a><a href="#p16">SQL</a><a href="#p19">Q&amp;A</a><button id="toggle" aria-controls="menu" aria-expanded="false">Contents</button></header>
+<div class="wrap"><nav id="menu"><strong>Chapters</strong><a href="#p01" data-id="p01"><b>01</b> Project Orion</a><a href="#p02" data-id="p02"><b>02</b> Build and test strategy</a><a href="#p03" data-id="p03"><b>03</b> Bit Utilities</a><a href="#p04" data-id="p04"><b>04</b> Ring Buffer</a><a href="#p05" data-id="p05"><b>05</b> Checksum and CRC-8</a><a href="#p06" data-id="p06"><b>06</b> Command Parser</a><a href="#p07" data-id="p07"><b>07</b> Device State Machine</a><a href="#p08" data-id="p08"><b>08</b> From a bit to a physical pin</a><a href="#p09" data-id="p09"><b>09</b> Cross-compiling on Linux</a><a href="#p10" data-id="p10"><b>10</b> From Linux to Windows</a><a href="#p11" data-id="p11"><b>11</b> Programming Flash over USB</a><a href="#p12" data-id="p12"><b>12</b> What the compiler generated</a><a href="#p13" data-id="p13"><b>13</b> How a command becomes a CSV row</a><a href="#p14" data-id="p14"><b>14</b> Where SQLite came from</a><a href="#p15" data-id="p15"><b>15</b> Keys, imports and failures</a><a href="#p16" data-id="p16"><b>16</b> Reconstructing a run</a><a href="#p17" data-id="p17"><b>17</b> Comparing runs and observations</a><a href="#p18" data-id="p18"><b>18</b> A five-minute walkthrough</a><a href="#p19" data-id="p19"><b>19</b> Follow-up questions</a></nav><main><section id="p01"><small>01 &nbsp; / &nbsp; Scope</small><h2>Project Orion</h2><h4>A 60-second introduction</h4><p class="lead">Explain where the code runs, what it changes and how you checked it.</p><blockquote>“I built a small Embedded C library and wrote bare-metal firmware for an Arduino Uno R3. I wanted to understand how an individual bit in a C expression can affect a physical output, and how to test control logic independently of the board.”</blockquote><blockquote>“On the Uno, I configured a GPIO pin on the ATmega328P, first for a steady LED and then for a timed blink. I cross-compiled on a remote Linux VM and uploaded the resulting firmware from the Windows computer connected to the board.”</blockquote><blockquote>“The host-side extension combines my command parser and state machine. A C program records each event and its outcome in CSV. Python imports the records into SQLite, where I can reconstruct a run and explain why the same START command was accepted twice and rejected twice.”</blockquote><h3>What actually runs where</h3><div class=scroll><table><tr><th>Execution context</th><th>Responsibility</th></tr><tr><td>Linux on x86-64</td><td>Native GCC builds six test programs and a separate event logger. The AVR cross-compiler also runs here and generates instructions for a different CPU.</td></tr><tr><td>Windows 11</td><td>Hosts the USB connection, receives the Intel HEX file over RDP and runs Arduino CLI for the upload.</td></tr><tr><td>ATmega328P</td><td>Runs one firmware image at a time. The last observed image blinks the built-in L LED.</td></tr><tr><td>Host Python</td><td>Runs the logger, imports two data sources and queries a local SQLite database. No database engine runs on the Uno.</td></tr></table></div><h3>How to prepare with limited time</h3><div class=pair><b><a href="#p02">02–07</a></b><div>The six C modules, their API contracts, edge cases and tests.</div></div><div class=pair><b><a href="#p08">08–12</a></b><div>The pin, toolchain, delivery of the image, bootloader and machine code.</div></div><div class=pair><b><a href="#p13">13–17</a></b><div>The C file writer, Python importer, database schema and four SQL queries.</div></div><div class=pair><b><a href="#p18">18–19</a></b><div>A five-minute hands-on exercise and interview follow-ups.</div></div><aside><b>Scope</b> The Arduino experiment and host simulation are independent. The board observations were entered manually. The example events are a controlled test scenario. There is no live LED telemetry or PC-to-LED command channel.</aside><a class="next" href="#p02">Next &nbsp; / &nbsp; Build and test strategy</a></section><section id="p02"><small>02 &nbsp; / &nbsp; C library</small><h2>Build and test strategy</h2><h4>Six modules, six test programs</h4><p class="lead">The library separates reusable logic from the environment that happens to run the tests.</p><h3>What is the unit of reuse?</h3><p>Each module has a public header under <code>include/</code>, a definition in <code>src/</code> and a test program with its own <code>main()</code> under <code>tests/</code>. A header declares functions and shared types. An include guard prevents repeated definitions of those types within one translation unit. A file-scope <code>static</code> function is private to its translation unit.</p><figure><figcaption>Linux  /  inside embedded-c-core</figcaption><pre>make
+make test</pre></figure><figure><figcaption>One build rule, expanded</figcaption><pre>gcc -std=c11 -Wall -Wextra -Werror -pedantic -Iinclude \
+    src/bit_utils.c tests/test_bit_utils.c -o test_bit_utils
+./test_bit_utils</pre></figure><h3>What GCC and Make do</h3><div class=pair><b>Preprocess</b><div>Resolve includes and macros. The compiler sees the function prototypes from the header in each source file.</div></div><div class=pair><b>Compile and assemble</b><div>Translate each C translation unit into machine code for the host. GCC can drive these stages in one invocation.</div></div><div class=pair><b>Link</b><div>Resolve the test program’s calls to the implementation and the C runtime. Each executable contains one main function.</div></div><div class=pair><b>Run</b><div>Make builds targets whose prerequisites changed. The phony test target executes all six binaries. An assertion failure normally aborts that test.</div></div><p><code>-std=c11</code> selects the language standard. <code>-Wall</code> and <code>-Wextra</code> enable warning groups, <code>-Werror</code> treats warnings as errors and <code>-pedantic</code> requests standards diagnostics. <code>-Iinclude</code> adds a header search path.</p><h3>What passing means</h3><p>All six test programs passed in this review. The test files use <code>assert</code>, including inside calls that change state. Defining <code>NDEBUG</code> would remove those expressions. These tests depend on assertions being enabled.</p><aside><b>Interview answer</b> “I kept the algorithms independent of board registers so I could test data structures, parsing and decision logic on the host. I validated the pin behavior separately on the Uno.”</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>embedded-c-core/Makefile</summary><pre>CC := gcc
+
+CFLAGS := -std=c11 -Wall -Wextra -Werror -pedantic
+CPPFLAGS := -Iinclude
+
+RING_BUFFER_TEST := test_ring_buffer
+COMMAND_PARSER_TEST := test_command_parser
+DEVICE_FSM_TEST := test_device_fsm
+BIT_UTILS_TEST := test_bit_utils
+CHECKSUM_TEST := test_checksum
+CRC8_TEST := test_crc8
+
+TEST_TARGETS := \
+        $(RING_BUFFER_TEST) \
+        $(COMMAND_PARSER_TEST) \
+        $(DEVICE_FSM_TEST) \
+        $(BIT_UTILS_TEST) \
+        $(CHECKSUM_TEST) \
+	$(CRC8_TEST)
+
+.PHONY: all test clean
+
+all: $(TEST_TARGETS)
+
+$(RING_BUFFER_TEST): \
+	src/ring_buffer.c \
+	tests/test_ring_buffer.c \
+	include/ring_buffer.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) \
+	src/ring_buffer.c \
+	tests/test_ring_buffer.c \
+	-o $(RING_BUFFER_TEST)
+
+$(COMMAND_PARSER_TEST): \
+	src/command_parser.c \
+	tests/test_command_parser.c \
+	include/command_parser.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) \
+	src/command_parser.c \
+	tests/test_command_parser.c \
+	-o $(COMMAND_PARSER_TEST)
+
+$(DEVICE_FSM_TEST): \
+	src/device_fsm.c \
+	tests/test_device_fsm.c \
+	include/device_fsm.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) \
+	src/device_fsm.c \
+	tests/test_device_fsm.c \
+	-o $(DEVICE_FSM_TEST)
+
+$(BIT_UTILS_TEST): \
+        src/bit_utils.c \
+        tests/test_bit_utils.c \
+        include/bit_utils.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) \
+        src/bit_utils.c \
+        tests/test_bit_utils.c \
+        -o $(BIT_UTILS_TEST)
+
+$(CHECKSUM_TEST): \
+        src/checksum.c \
+        tests/test_checksum.c \
+        include/checksum.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) \
+        src/checksum.c \
+        tests/test_checksum.c \
+        -o $(CHECKSUM_TEST)
+
+$(CRC8_TEST): \
+        src/crc8.c \
+        tests/test_crc8.c \
+        include/crc8.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) \
+        src/crc8.c \
+        tests/test_crc8.c \
+        -o $(CRC8_TEST)
+
+test: $(TEST_TARGETS)
+	./$(RING_BUFFER_TEST)
+	./$(COMMAND_PARSER_TEST)
+	./$(DEVICE_FSM_TEST)
+	./$(BIT_UTILS_TEST)
+	./$(CHECKSUM_TEST)
+	./$(CRC8_TEST)
+
+clean:
+	rm -f $(TEST_TARGETS)
+</pre></details></div><a class="next" href="#p03">Next &nbsp; / &nbsp; Bit Utilities</a></section><section id="p03"><small>03 &nbsp; / &nbsp; C library</small><h2>Bit Utilities</h2><h4>One mask, four operations</h4><p class="lead">A reusable byte-level API with defined behavior for every uint8_t index.</p><h3>How I would describe the design</h3><blockquote>“I implemented four functions for setting, clearing, toggling and querying a single bit in a byte. Each function validates the index before forming an unsigned mask. I pass the byte by value, so the caller decides whether to store the result.”</blockquote><figure><figcaption>src/bit_utils.c  /  one complete function</figcaption><pre>uint8_t bit_clear(uint8_t value, uint8_t bit)
+{
+    if (bit &gt;= 8U)
+    {
+        return value;
+    }
+    return (uint8_t)(value &amp; ~(1U &lt;&lt; bit));
+}</pre></figure><h3>Trace bit 5, counting from zero at the right</h3><p>The expression <code>1U &lt;&lt; 5</code> creates a one-bit mask, <code>0x20</code> or <code>00100000</code> in the low byte. For input <code>0xA5</code> the bits are <code>10100101</code>. Each operation below starts from that same input.</p><div class=scroll><table><tr><th>API</th><th>Expression</th><th>Result</th><th>Reason</th></tr><tr><td>bit_set</td><td>value OR mask</td><td>0xA5</td><td>Bit 5 was already 1.</td></tr><tr><td>bit_clear</td><td>value AND ~mask</td><td>0x85</td><td>Only bit 5 is forced low.</td></tr><tr><td>bit_toggle</td><td>value XOR mask</td><td>0x85</td><td>Bit 5 is inverted.</td></tr><tr><td>bit_is_set</td><td>(value &amp; mask) != 0U</td><td>true</td><td>The masked value is 32.</td></tr></table></div><h3>Why the types and guard matter</h3><p><code>1U</code> has type unsigned int. Integer promotions mean the expression can be wider than eight bits. The cast keeps the low eight bits. For index 5, the low byte of the inverted mask is <code>11011111</code>. Every other bit passes through the AND unchanged.</p><p>For indexes 8 through 255 the three transformations return the original byte and the predicate returns false. The guard enforces byte indexing and prevents oversized shifts. A shift by 8 on an unsigned int is itself legal on these targets.</p><aside><b>Evidence</b> The shipped tests check set(0,2) = 4, clear(12,3) = 4, toggle(6,1) = 4, both predicate results and invalid index 8. Calling bit_set(x,5) alone discards the return value. Use x = bit_set(x,5).</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>embedded-c-core/include/bit_utils.h</summary><pre>#ifndef BIT_UTILS_H
+#define BIT_UTILS_H
+
+#include &lt;stdbool.h&gt;
+#include &lt;stdint.h&gt;
+
+uint8_t bit_set(
+    uint8_t value,
+    uint8_t bit
+);
+
+uint8_t bit_clear(
+    uint8_t value,
+    uint8_t bit
+);
+
+uint8_t bit_toggle(
+    uint8_t value,
+    uint8_t bit
+);
+
+bool bit_is_set(
+    uint8_t value,
+    uint8_t bit
+);
+
+#endif
+</pre></details><details class=file><summary>embedded-c-core/src/bit_utils.c</summary><pre>#include &quot;bit_utils.h&quot;
+
+uint8_t bit_set(
+    uint8_t value,
+    uint8_t bit
+)
+{
+    if (bit &gt;= 8U)
+    {
+        return value;
+    }
+
+    return (uint8_t)(value | (1U &lt;&lt; bit));
+}
+
+uint8_t bit_clear(
+    uint8_t value,
+    uint8_t bit
+)
+{
+    if (bit &gt;= 8U)
+    {
+        return value;
+    }
+
+    return (uint8_t)(value &amp; ~(1U &lt;&lt; bit));
+}
+
+uint8_t bit_toggle(
+    uint8_t value,
+    uint8_t bit
+)
+{
+    if (bit &gt;= 8U)
+    {
+        return value;
+    }
+
+    return (uint8_t)(value ^ (1U &lt;&lt; bit));
+}
+
+bool bit_is_set(
+    uint8_t value,
+    uint8_t bit
+)
+{
+    if (bit &gt;= 8U)
+    {
+        return false;
+    }
+
+    return (value &amp; (1U &lt;&lt; bit)) != 0U;
+}
+</pre></details><details class=file><summary>embedded-c-core/tests/test_bit_utils.c</summary><pre>#include &lt;assert.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+
+#include &quot;bit_utils.h&quot;
+
+int main(void)
+{
+    uint8_t value;
+
+    value = 0U;
+    value = bit_set(value, 2U);
+    assert(value == 4U);
+
+    value = 12U;
+    value = bit_clear(value, 3U);
+    assert(value == 4U);
+
+    value = 6U;
+    value = bit_toggle(value, 1U);
+    assert(value == 4U);
+
+    assert(bit_is_set(10U, 3U) == true);
+    assert(bit_is_set(10U, 2U) == false);
+    value = 5U;
+    assert(bit_set(value, 8U) == value);
+    assert(bit_clear(value, 8U) == value);
+    assert(bit_toggle(value, 8U) == value);
+    assert(bit_is_set(value, 8U) == false);
+    printf(&quot;All bit utils tests passed.\n&quot;);
+
+    return 0;
+}
+</pre></details></div><div class="lab" id="maskLab"><small>Practice  /  01</small><h3>Which bits will change?</h3>
+ <p>Choose an input byte and an index. Each operation starts with the same byte. Position 0 is the least significant bit.</p>
+ <div class="row"><label>Input byte, decimal <input id="v" type="number" min="0" max="255" value="165"></label>
+ <label>Bit index <input id="i" type="number" min="0" max="255" value="5"></label>
+ <button id="invalid">Try index 8</button><button id="back">Reset</button></div>
+ <div id="results" aria-live="polite"></div></div><aside><b>Separate review check</b> All four operations matched the expected result for every pair of byte value and index from 0 through 255. The original unit tests are shown above.</aside><a class="next" href="#p04">Next &nbsp; / &nbsp; Ring Buffer</a></section><section id="p04"><small>04 &nbsp; / &nbsp; C library</small><h2>Ring Buffer</h2><h4>Fixed memory and FIFO order</h4><p class="lead">The caller supplies the byte array. The data structure stores a pointer and four size_t fields.</p><h3>The storage contract</h3><p><code>ring_buffer_init(&amp;rb, storage, 3U)</code> checks the object pointer, the storage pointer and the nonzero capacity. It stores the pointer, sets the capacity and zeros the head, tail and count. The caller must keep at least three writable bytes alive for as long as the queue uses them.</p><p>A local array with sufficient lifetime is valid. No heap allocation or shifting of queued entries is required. The queue uses all N slots because count distinguishes two cases that otherwise look identical.</p><figure><figcaption>Core of ring_buffer_push  /  after validation</figcaption><pre>ring_buffer-&gt;buffer[ring_buffer-&gt;head] = value;
+ring_buffer-&gt;head =
+    (ring_buffer-&gt;head + 1U) % ring_buffer-&gt;capacity;
+ring_buffer-&gt;count++;</pre></figure><h3>Replay the wraparound unit test</h3><div class=scroll><table><tr><th>Operation</th><th>Memory [0,1,2]</th><th>Head</th><th>Tail</th><th>Count</th><th>FIFO</th></tr><tr><td>Initialize</td><td>—   —   —</td><td>0</td><td>0</td><td>0</td><td>Empty</td></tr><tr><td>Push 1, 2, 3</td><td>1   2   3</td><td>0</td><td>0</td><td>3</td><td>1, 2, 3</td></tr><tr><td>Pop into value</td><td>1   2   3</td><td>0</td><td>1</td><td>2</td><td>2, 3</td></tr><tr><td>Push 4</td><td>4   2   3</td><td>1</td><td>1</td><td>3</td><td>2, 3, 4</td></tr><tr><td>Pop three times</td><td>4   2   3</td><td>1</td><td>1</td><td>0</td><td>Empty</td></tr></table></div><p>Head denotes the next write and tail the next read. A pop places the byte in <code>*value</code> and returns a separate success flag. That lets zero be valid data. When an index reaches the last slot, the next position is zero.</p><h3>What if the producer is faster?</h3><p>A full queue rejects a push without overwriting unread bytes. An empty queue rejects a pop. Clear resets the three counters and leaves the old bytes in storage. Push, pop and clear are O(1) in queue length. The byte array costs O(N) space.</p><aside><b>Limitation</b> Both operations modify count. Concurrent access from an interrupt handler and a main loop needs an appropriate synchronization strategy. This implementation assumes serialized access. The host logger reads lines directly.</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>embedded-c-core/include/ring_buffer.h</summary><pre>#ifndef RING_BUFFER_H
+#define RING_BUFFER_H
+
+#include &lt;stdbool.h&gt;
+#include &lt;stddef.h&gt;
+#include &lt;stdint.h&gt;
+
+typedef struct
+{
+    uint8_t *buffer;
+    size_t capacity;
+    size_t head;
+    size_t tail;
+    size_t count;
+} ring_buffer_t;
+
+bool ring_buffer_init(
+    ring_buffer_t *ring_buffer,
+    uint8_t *storage,
+    size_t capacity
+);
+
+bool ring_buffer_push(
+    ring_buffer_t *ring_buffer,
+    uint8_t value
+);
+
+bool ring_buffer_pop(
+    ring_buffer_t *ring_buffer,
+    uint8_t *value
+);
+
+void ring_buffer_clear(
+    ring_buffer_t *ring_buffer
+);
+
+bool ring_buffer_is_empty(
+    const ring_buffer_t *ring_buffer
+);
+
+bool ring_buffer_is_full(
+    const ring_buffer_t *ring_buffer
+);
+
+size_t ring_buffer_size(
+    const ring_buffer_t *ring_buffer
+);
+
+#endif
+</pre></details><details class=file><summary>embedded-c-core/src/ring_buffer.c</summary><pre>#include &quot;ring_buffer.h&quot;
+
+bool ring_buffer_init(
+    ring_buffer_t *ring_buffer,
+    uint8_t *storage,
+    size_t capacity
+)
+{
+    if (ring_buffer == NULL ||
+        storage == NULL ||
+        capacity == 0U)
+    {
+        return false;
+    }
+
+    ring_buffer-&gt;buffer = storage;
+    ring_buffer-&gt;capacity = capacity;
+    ring_buffer-&gt;head = 0U;
+    ring_buffer-&gt;tail = 0U;
+    ring_buffer-&gt;count = 0U;
+
+    return true;
+}
+
+bool ring_buffer_push(
+    ring_buffer_t *ring_buffer,
+    uint8_t value
+)
+{
+    if (ring_buffer == NULL ||
+        ring_buffer-&gt;buffer == NULL ||
+        ring_buffer-&gt;capacity == 0U ||
+        ring_buffer_is_full(ring_buffer))
+    {
+        return false;
+    }
+
+    ring_buffer-&gt;buffer[ring_buffer-&gt;head] = value;
+
+    ring_buffer-&gt;head =
+        (ring_buffer-&gt;head + 1U) % ring_buffer-&gt;capacity;
+
+    ring_buffer-&gt;count++;
+
+    return true;
+}
+
+bool ring_buffer_pop(
+    ring_buffer_t *ring_buffer,
+    uint8_t *value
+)
+{
+    if (ring_buffer == NULL ||
+        value == NULL ||
+        ring_buffer-&gt;buffer == NULL ||
+        ring_buffer-&gt;capacity == 0U ||
+        ring_buffer_is_empty(ring_buffer))
+    {
+        return false;
+    }
+
+    *value = ring_buffer-&gt;buffer[ring_buffer-&gt;tail];
+
+    ring_buffer-&gt;tail =
+        (ring_buffer-&gt;tail + 1U) % ring_buffer-&gt;capacity;
+
+    ring_buffer-&gt;count--;
+
+    return true;
+}
+
+void ring_buffer_clear(
+    ring_buffer_t *ring_buffer
+)
+{
+    if (ring_buffer == NULL)
+    {
+        return;
+    }
+
+    ring_buffer-&gt;head = 0U;
+    ring_buffer-&gt;tail = 0U;
+    ring_buffer-&gt;count = 0U;
+}
+
+bool ring_buffer_is_empty(
+    const ring_buffer_t *ring_buffer
+)
+{
+    return ring_buffer != NULL &amp;&amp;
+           ring_buffer-&gt;count == 0U;
+}
+
+bool ring_buffer_is_full(
+    const ring_buffer_t *ring_buffer
+)
+{
+    return ring_buffer != NULL &amp;&amp;
+           ring_buffer-&gt;capacity &gt; 0U &amp;&amp;
+           ring_buffer-&gt;count == ring_buffer-&gt;capacity;
+}
+
+size_t ring_buffer_size(
+    const ring_buffer_t *ring_buffer
+)
+{
+    if (ring_buffer == NULL)
+    {
+        return 0U;
+    }
+
+    return ring_buffer-&gt;count;
+}
+</pre></details><details class=file><summary>embedded-c-core/tests/test_ring_buffer.c</summary><pre>#include &lt;assert.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+
+#include &quot;ring_buffer.h&quot;
+
+static void test_basic_fifo(void)
+{
+    uint8_t storage[3];
+    ring_buffer_t ring_buffer;
+    uint8_t value = 0U;
+
+    assert(ring_buffer_init(
+        &amp;ring_buffer,
+        storage,
+        3U
+    ));
+
+    assert(ring_buffer_is_empty(&amp;ring_buffer));
+    assert(!ring_buffer_is_full(&amp;ring_buffer));
+    assert(ring_buffer_size(&amp;ring_buffer) == 0U);
+
+    assert(ring_buffer_push(&amp;ring_buffer, 10U));
+    assert(ring_buffer_push(&amp;ring_buffer, 20U));
+    assert(ring_buffer_push(&amp;ring_buffer, 30U));
+
+    assert(ring_buffer_is_full(&amp;ring_buffer));
+    assert(ring_buffer_size(&amp;ring_buffer) == 3U);
+
+    assert(!ring_buffer_push(&amp;ring_buffer, 40U));
+
+    assert(ring_buffer_pop(&amp;ring_buffer, &amp;value));
+    assert(value == 10U);
+
+    assert(ring_buffer_pop(&amp;ring_buffer, &amp;value));
+    assert(value == 20U);
+
+    assert(ring_buffer_pop(&amp;ring_buffer, &amp;value));
+    assert(value == 30U);
+
+    assert(ring_buffer_is_empty(&amp;ring_buffer));
+    assert(!ring_buffer_pop(&amp;ring_buffer, &amp;value));
+}
+
+static void test_wraparound(void)
+{
+    uint8_t storage[3];
+    ring_buffer_t ring_buffer;
+    uint8_t value = 0U;
+
+    assert(ring_buffer_init(
+        &amp;ring_buffer,
+        storage,
+        3U
+    ));
+
+    assert(ring_buffer_push(&amp;ring_buffer, 1U));
+    assert(ring_buffer_push(&amp;ring_buffer, 2U));
+    assert(ring_buffer_push(&amp;ring_buffer, 3U));
+
+    assert(ring_buffer_pop(&amp;ring_buffer, &amp;value));
+    assert(value == 1U);
+
+    assert(ring_buffer_push(&amp;ring_buffer, 4U));
+
+    assert(ring_buffer_pop(&amp;ring_buffer, &amp;value));
+    assert(value == 2U);
+
+    assert(ring_buffer_pop(&amp;ring_buffer, &amp;value));
+    assert(value == 3U);
+
+    assert(ring_buffer_pop(&amp;ring_buffer, &amp;value));
+    assert(value == 4U);
+
+    assert(ring_buffer_is_empty(&amp;ring_buffer));
+}
+
+static void test_invalid_initialization(void)
+{
+    uint8_t storage[3];
+    ring_buffer_t ring_buffer;
+
+    assert(!ring_buffer_init(
+        NULL,
+        storage,
+        3U
+    ));
+
+    assert(!ring_buffer_init(
+        &amp;ring_buffer,
+        NULL,
+        3U
+    ));
+
+    assert(!ring_buffer_init(
+        &amp;ring_buffer,
+        storage,
+        0U
+    ));
+}
+
+static void test_invalid_operations(void)
+{
+    uint8_t storage[3];
+    ring_buffer_t ring_buffer;
+    uint8_t value = 0U;
+
+    assert(ring_buffer_init(
+        &amp;ring_buffer,
+        storage,
+        3U
+    ));
+
+    assert(!ring_buffer_push(NULL, 10U));
+
+    assert(!ring_buffer_pop(
+        NULL,
+        &amp;value
+    ));
+
+    assert(!ring_buffer_pop(
+        &amp;ring_buffer,
+        NULL
+    ));
+
+    assert(!ring_buffer_pop(
+        &amp;ring_buffer,
+        &amp;value
+    ));
+
+    assert(ring_buffer_size(NULL) == 0U);
+    assert(!ring_buffer_is_empty(NULL));
+    assert(!ring_buffer_is_full(NULL));
+}
+
+static void test_clear(void)
+{
+    uint8_t storage[3];
+    ring_buffer_t ring_buffer;
+    uint8_t value = 0U;
+
+    assert(ring_buffer_init(
+        &amp;ring_buffer,
+        storage,
+        3U
+    ));
+
+    assert(ring_buffer_push(&amp;ring_buffer, 10U));
+    assert(ring_buffer_push(&amp;ring_buffer, 20U));
+
+    assert(ring_buffer_size(&amp;ring_buffer) == 2U);
+
+    ring_buffer_clear(&amp;ring_buffer);
+
+    assert(ring_buffer_is_empty(&amp;ring_buffer));
+    assert(ring_buffer_size(&amp;ring_buffer) == 0U);
+    assert(!ring_buffer_pop(&amp;ring_buffer, &amp;value));
+
+    assert(ring_buffer_push(&amp;ring_buffer, 30U));
+    assert(ring_buffer_pop(&amp;ring_buffer, &amp;value));
+    assert(value == 30U);
+
+    ring_buffer_clear(NULL);
+}
+
+int main(void)
+{
+    test_basic_fifo();
+    test_wraparound();
+    test_invalid_initialization();
+    test_invalid_operations();
+    test_clear();
+
+    printf(&quot;All ring buffer tests passed.\n&quot;);
+
+    return 0;
+}
+</pre></details></div><a class="next" href="#p05">Next &nbsp; / &nbsp; Checksum and CRC-8</a></section><section id="p05"><small>05 &nbsp; / &nbsp; C library</small><h2>Checksum and CRC-8</h2><h4>Detecting accidental changes</h4><p class="lead">Both APIs take a read-only byte pointer and an explicit length. Neither needs a string terminator.</p><h3>An 8-bit additive checksum</h3><figure><figcaption>src/checksum.c  /  one iteration</figcaption><pre>checksum = (uint8_t)(checksum + data[index]);</pre></figure><p><code>const uint8_t *data</code> allows the function to read the input while preventing writes through this pointer. A separate <code>size_t length</code> lets the buffer contain zero bytes. The caller is responsible for the actual readable length.</p><p>Adding 250 and 10 gives 260 before the conversion. Conversion to uint8_t retains 260 modulo 256, which is 4. Reversing the input gives exactly the same sum. A reordered message can pass this check.</p><h3>A bitwise cyclic redundancy check</h3><figure><figcaption>src/crc8.c  /  update rule, abbreviated</figcaption><pre>crc ^= data[byte_index];
+for (bit_index = 0U; bit_index &lt; 8U; bit_index++) {
+    if ((crc &amp; 0x80U) != 0U)
+        crc = (uint8_t)((crc &lt;&lt; 1U) ^ CRC8_POLYNOMIAL);
+    else
+        crc = (uint8_t)(crc &lt;&lt; 1U);
+}</pre></figure><p>The remainder starts at zero. Each byte is mixed in with XOR. The algorithm examines the most significant bit before each shift. When that bit is set it also XORs with <code>0x07</code>, the lower terms of x⁸ + x² + x + 1. This is MSB-first with no final XOR or reflection. For 0xFA the first update yields 0xF4 XOR 0x07 = 0xF3.</p><div class=scroll><table><tr><th>Input bytes</th><th>Checksum</th><th>CRC-8</th><th>What it demonstrates</th></tr><tr><td>[250]</td><td>250</td><td>232</td><td>Single-byte reference</td></tr><tr><td>[250, 10]</td><td>4</td><td>160</td><td>Additive wraparound</td></tr><tr><td>[10, 250]</td><td>4</td><td>106</td><td>CRC changes in this example</td></tr></table></div><p>Both algorithms run in O(N) time with O(1) extra storage. CRC performs eight bit steps per byte. Both return zero for NULL and for length zero. A valid input can also produce zero, so the value alone cannot signal an error.</p><aside><b>Interpretation</b> A receiver would compare a recomputed value with an expected one. An eight-bit result can collide. The modules have independent tests and do not run on the LED or CSV paths.</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>embedded-c-core/include/checksum.h</summary><pre>#ifndef CHECKSUM_H
+#define CHECKSUM_H
+
+#include &lt;stddef.h&gt;
+#include &lt;stdint.h&gt;
+
+uint8_t checksum8(
+    const uint8_t *data,
+    size_t length
+);
+
+#endif
+</pre></details><details class=file><summary>embedded-c-core/src/checksum.c</summary><pre>#include &lt;stddef.h&gt;
+
+#include &quot;checksum.h&quot;
+
+uint8_t checksum8(
+    const uint8_t *data,
+    size_t length
+)
+{
+    uint8_t checksum = 0U;
+    size_t index;
+
+    if (data == NULL)
+    {
+        return 0U;
+    }
+
+    for (index = 0U; index &lt; length; index++)
+    {
+        checksum = (uint8_t)(checksum + data[index]);
+    }
+
+    return checksum;
+}
+</pre></details><details class=file><summary>embedded-c-core/tests/test_checksum.c</summary><pre>#include &lt;assert.h&gt;
+#include &lt;stddef.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+
+#include &quot;checksum.h&quot;
+
+int main(void)
+{
+    uint8_t data_basic[] =
+    {
+        10U,
+        20U,
+        30U
+    };
+
+    uint8_t data_wraparound[] =
+    {
+        250U,
+        10U
+    };
+
+    assert(checksum8(data_basic, 3U) == 60U);
+
+    assert(checksum8(data_wraparound, 2U) == 4U);
+
+    assert(checksum8(data_basic, 0U) == 0U);
+
+    assert(checksum8(NULL, 3U) == 0U);
+
+    printf(&quot;All checksum tests passed.\n&quot;);
+
+    return 0;
+}
+</pre></details><details class=file><summary>embedded-c-core/include/crc8.h</summary><pre>#ifndef CRC8_H
+#define CRC8_H
+
+#include &lt;stddef.h&gt;
+#include &lt;stdint.h&gt;
+
+uint8_t crc8(
+    const uint8_t *data,
+    size_t length
+);
+
+#endif
+</pre></details><details class=file><summary>embedded-c-core/src/crc8.c</summary><pre>#include &lt;stddef.h&gt;
+
+#include &quot;crc8.h&quot;
+
+#define CRC8_POLYNOMIAL 0x07U
+
+uint8_t crc8(
+    const uint8_t *data,
+    size_t length
+)
+{
+    uint8_t crc = 0U;
+    size_t byte_index;
+    uint8_t bit_index;
+
+    if (data == NULL)
+    {
+        return 0U;
+    }
+
+    for (byte_index = 0U; byte_index &lt; length; byte_index++)
+    {
+        crc ^= data[byte_index];
+
+        for (bit_index = 0U; bit_index &lt; 8U; bit_index++)
+        {
+            if ((crc &amp; 0x80U) != 0U)
+            {
+                crc = (uint8_t)((crc &lt;&lt; 1U) ^ CRC8_POLYNOMIAL);
+            }
+            else
+            {
+                crc = (uint8_t)(crc &lt;&lt; 1U);
+            }
+        }
+    }
+
+    return crc;
+}
+</pre></details><details class=file><summary>embedded-c-core/tests/test_crc8.c</summary><pre>#include &lt;assert.h&gt;
+#include &lt;stddef.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+
+#include &quot;crc8.h&quot;
+
+int main(void)
+{
+    uint8_t data_single[] =
+    {
+        250U
+    };
+
+    uint8_t data_pair[] =
+    {
+        250U,
+        10U
+    };
+
+    assert(crc8(data_single, 1U) == 232U);
+
+    assert(crc8(data_pair, 2U) == 160U);
+
+    assert(crc8(data_pair, 0U) == 0U);
+
+    assert(crc8(NULL, 2U) == 0U);
+
+    printf(&quot;All CRC-8 tests passed.\n&quot;);
+
+    return 0;
+}
+</pre></details></div><a class="next" href="#p06">Next &nbsp; / &nbsp; Command Parser</a></section><section id="p06"><small>06 &nbsp; / &nbsp; C library</small><h2>Command Parser</h2><h4>Tokenization and buffer ownership</h4><p class="lead">The parser separates text into tokens. The application decides which tokens represent device events.</p><h3>Walk through a real unit test</h3><figure><figcaption>An input array and its parsed representation</figcaption><pre>char input[] = &quot;set speed 120&quot;;
+parsed_command_t result;
+bool ok = command_parser_parse(input, &amp;result);
+
+Before    s e t _ s p e e d _ 1 2 0 \0
+After     s e t \0 s p e e d \0 1 2 0 \0
+
+command        = &amp;input[0]      &quot;set&quot;
+arguments[0]   = &amp;input[4]      &quot;speed&quot;
+arguments[1]   = &amp;input[10]     &quot;120&quot;
+argument_count = 2</pre></figure><p>Here the underscores represent spaces. Each inserted <code>&#x27;\0&#x27;</code> ends a C string. The characters 1, 2 and 0 remain text until some later code converts them. This example tests the parser in isolation.</p><h3>How the implementation scans the buffer</h3><div class=pair><b>01  Validate</b><div>Check both pointers. Reset the result, skip spaces, tabs, carriage returns and newlines, and reject an empty or whitespace-only line.</div></div><div class=pair><b>02  Mark starts</b><div>Save the address of the command. Walk the cursor to the next delimiter. Replace a delimiter with a terminator, then skip any extra whitespace.</div></div><div class=pair><b>03  Bound output</b><div>Save up to four pointers in a fixed-size array. A fifth argument resets the result and returns false. The input may already have been modified.</div></div><p>The scan takes O(L) time for L characters and fixed additional storage. The caller supplies a writable, null-terminated array. A string literal cannot be safely modified. When the buffer is reused, old token pointers no longer represent the previous command.</p><h3>Where does “START” become an event?</h3><p><code>read_event()</code> in the logger first checks that the parser succeeded and no arguments were supplied. It compares the command with each allowed name using <code>strcmp() == 0</code>. On a match it writes the event enum through an output pointer.</p><aside><b>Example</b> “START 120” is valid tokenized text but invalid input to the logger. “START” while RUNNING is a recognized event. It reaches the FSM, which rejects the transition and leaves a record.</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>embedded-c-core/include/command_parser.h</summary><pre>#ifndef COMMAND_PARSER_H
+#define COMMAND_PARSER_H
+
+#include &lt;stdbool.h&gt;
+#include &lt;stddef.h&gt;
+
+#define COMMAND_PARSER_MAX_ARGUMENTS 4U
+
+typedef struct
+{
+    const char *command;
+    const char *arguments[COMMAND_PARSER_MAX_ARGUMENTS];
+    size_t argument_count;
+} parsed_command_t;
+
+bool command_parser_parse(
+    char *input,
+    parsed_command_t *parsed_command
+);
+
+#endif
+</pre></details><details class=file><summary>embedded-c-core/src/command_parser.c</summary><pre>#include &quot;command_parser.h&quot;
+
+static bool is_separator(
+    char character
+)
+{
+    return character == &#x27; &#x27;  ||
+           character == &#x27;\t&#x27; ||
+           character == &#x27;\r&#x27; ||
+           character == &#x27;\n&#x27;;
+}
+
+static void parsed_command_reset(
+    parsed_command_t *parsed_command
+)
+{
+    size_t index;
+
+    parsed_command-&gt;command = NULL;
+    parsed_command-&gt;argument_count = 0U;
+
+    for (index = 0U;
+         index &lt; COMMAND_PARSER_MAX_ARGUMENTS;
+         index++)
+    {
+        parsed_command-&gt;arguments[index] = NULL;
+    }
+}
+
+bool command_parser_parse(
+    char *input,
+    parsed_command_t *parsed_command
+)
+{
+    char *cursor;
+
+    if (input == NULL ||
+        parsed_command == NULL)
+    {
+        return false;
+    }
+
+    parsed_command_reset(parsed_command);
+
+    cursor = input;
+
+    while (is_separator(*cursor))
+    {
+        cursor++;
+    }
+
+    if (*cursor == &#x27;\0&#x27;)
+    {
+        return false;
+    }
+
+    parsed_command-&gt;command = cursor;
+
+    while (*cursor != &#x27;\0&#x27; &amp;&amp;
+           !is_separator(*cursor))
+    {
+        cursor++;
+    }
+
+    while (*cursor != &#x27;\0&#x27;)
+    {
+        *cursor = &#x27;\0&#x27;;
+        cursor++;
+
+        while (is_separator(*cursor))
+        {
+            cursor++;
+        }
+
+        if (*cursor == &#x27;\0&#x27;)
+        {
+            break;
+        }
+
+        if (parsed_command-&gt;argument_count &gt;=
+            COMMAND_PARSER_MAX_ARGUMENTS)
+        {
+            parsed_command_reset(parsed_command);
+            return false;
+        }
+
+        parsed_command-&gt;arguments[
+            parsed_command-&gt;argument_count
+        ] = cursor;
+
+        parsed_command-&gt;argument_count++;
+
+        while (*cursor != &#x27;\0&#x27; &amp;&amp;
+               !is_separator(*cursor))
+        {
+            cursor++;
+        }
+    }
+
+    return true;
+}
+</pre></details><details class=file><summary>embedded-c-core/tests/test_command_parser.c</summary><pre>#include &lt;assert.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+#include &quot;command_parser.h&quot;
+
+static void test_basic_command(void)
+{
+    char input[] = &quot;set speed 120&quot;;
+    parsed_command_t parsed_command;
+
+    assert(command_parser_parse(
+        input,
+        &amp;parsed_command
+    ));
+
+    assert(strcmp(parsed_command.command, &quot;set&quot;) == 0);
+    assert(parsed_command.argument_count == 2U);
+
+    assert(strcmp(
+        parsed_command.arguments[0],
+        &quot;speed&quot;
+    ) == 0);
+
+    assert(strcmp(
+        parsed_command.arguments[1],
+        &quot;120&quot;
+    ) == 0);
+}
+
+static void test_whitespace_and_no_arguments(void)
+{
+    char input[] = &quot; \t status\r\n&quot;;
+    parsed_command_t parsed_command;
+
+    assert(command_parser_parse(
+        input,
+        &amp;parsed_command
+    ));
+
+    assert(strcmp(
+        parsed_command.command,
+        &quot;status&quot;
+    ) == 0);
+
+    assert(parsed_command.argument_count == 0U);
+}
+
+static void test_invalid_input(void)
+{
+    char empty_input[] = &quot;&quot;;
+    char separators_only[] = &quot;   \t\r\n&quot;;
+    parsed_command_t parsed_command;
+
+    assert(!command_parser_parse(
+        NULL,
+        &amp;parsed_command
+    ));
+
+    assert(!command_parser_parse(
+        empty_input,
+        NULL
+    ));
+
+    assert(!command_parser_parse(
+        empty_input,
+        &amp;parsed_command
+    ));
+
+    assert(!command_parser_parse(
+        separators_only,
+        &amp;parsed_command
+    ));
+}
+
+static void test_maximum_arguments(void)
+{
+    char input[] = &quot;set a b c d&quot;;
+    parsed_command_t parsed_command;
+
+    assert(command_parser_parse(
+        input,
+        &amp;parsed_command
+    ));
+
+    assert(strcmp(
+        parsed_command.command,
+        &quot;set&quot;
+    ) == 0);
+
+    assert(
+        parsed_command.argument_count ==
+        COMMAND_PARSER_MAX_ARGUMENTS
+    );
+
+    assert(strcmp(parsed_command.arguments[0], &quot;a&quot;) == 0);
+    assert(strcmp(parsed_command.arguments[1], &quot;b&quot;) == 0);
+    assert(strcmp(parsed_command.arguments[2], &quot;c&quot;) == 0);
+    assert(strcmp(parsed_command.arguments[3], &quot;d&quot;) == 0);
+}
+
+static void test_too_many_arguments(void)
+{
+    char input[] = &quot;set a b c d e&quot;;
+    parsed_command_t parsed_command;
+
+    assert(!command_parser_parse(
+        input,
+        &amp;parsed_command
+    ));
+
+    assert(parsed_command.command == NULL);
+    assert(parsed_command.argument_count == 0U);
+}
+
+int main(void)
+{
+    test_basic_command();
+    test_whitespace_and_no_arguments();
+    test_invalid_input();
+    test_maximum_arguments();
+    test_too_many_arguments();
+
+    printf(&quot;All command parser tests passed.\n&quot;);
+
+    return 0;
+}
+</pre></details></div><a class="next" href="#p07">Next &nbsp; / &nbsp; Device State Machine</a></section><section id="p07"><small>07 &nbsp; / &nbsp; C library</small><h2>Device State Machine</h2><h4>One decision per event</h4><p class="lead">A finite state machine models legal changes using a current state and a finite set of events.</p><h3>Why use a table?</h3><p>The implementation separates the transition policy from the lookup algorithm. Each rule is a triple of current state, event and next state. A file-local <code>static const</code> table holds nine rules. Each <code>device_fsm_t</code> instance owns its current state. Initialization sets it to OFF.</p><figure><figcaption>Inside device_fsm_handle_event  /  the match</figcaption><pre>if (transitions[index].current_state == fsm-&gt;state &amp;&amp;
+    transitions[index].event == event)
+{
+    fsm-&gt;state = transitions[index].next_state;
+    return true;
+}</pre></figure><h3>Complete transition matrix</h3><p>The entries below show the resulting state. A dash means the function returns false and preserves the input state. POWER_ON and POWER_OFF appear as ON and OFF in the header.</p><div class=scroll><table><tr><th>State</th><th>ON</th><th>OFF</th><th>START</th><th>STOP</th><th>FAULT</th><th>RESET</th></tr><tr><td>OFF</td><td>IDLE</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>IDLE</td><td>—</td><td>OFF</td><td>RUNNING</td><td>—</td><td>ERROR</td><td>—</td></tr><tr><td>RUNNING</td><td>—</td><td>OFF</td><td>—</td><td>IDLE</td><td>ERROR</td><td>—</td></tr><tr><td>ERROR</td><td>—</td><td>OFF</td><td>—</td><td>—</td><td>—</td><td>IDLE</td></tr></table></div><p>The implementation scans at most nine rules today, O(T) for T transitions, and stops at the first match. A duplicate rule for the same state and event would be order-dependent. The explicit table is small enough to inspect and test.</p><h3>Invalid input and recovery</h3><div class=pair><b>Rejected event</b><div>A second START in RUNNING leaves the device in RUNNING. A known event can be inappropriate for the current state.</div></div><div class=pair><b>Fault report</b><div>FAULT in IDLE or RUNNING is legal. The next state is ERROR. Recovery requires RESET to IDLE or POWER_OFF to OFF.</div></div><div class=pair><b>Missing object</b><div>The handler returns false for a NULL pointer. The getter returns DEVICE_STATE_INVALID, a sentinel outside the four operational states.</div></div><aside><b>What the tests establish</b> The repository tests exercise all nine valid transitions, selected invalid transitions, an out-of-range event and NULL handling. This review separately exercised all 24 state/event pairs.</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>embedded-c-core/include/device_fsm.h</summary><pre>#ifndef DEVICE_FSM_H
+#define DEVICE_FSM_H
+
+#include &lt;stdbool.h&gt;
+
+typedef enum
+{
+    DEVICE_STATE_OFF,
+    DEVICE_STATE_IDLE,
+    DEVICE_STATE_RUNNING,
+    DEVICE_STATE_ERROR,
+    DEVICE_STATE_INVALID
+} device_state_t;
+
+typedef enum
+{
+    DEVICE_EVENT_POWER_ON,
+    DEVICE_EVENT_POWER_OFF,
+    DEVICE_EVENT_START,
+    DEVICE_EVENT_STOP,
+    DEVICE_EVENT_FAULT,
+    DEVICE_EVENT_RESET
+} device_event_t;
+
+typedef struct
+{
+    device_state_t state;
+} device_fsm_t;
+
+void device_fsm_init(
+    device_fsm_t *fsm
+);
+
+bool device_fsm_handle_event(
+    device_fsm_t *fsm,
+    device_event_t event
+);
+
+device_state_t device_fsm_get_state(
+    const device_fsm_t *fsm
+);
+
+#endif
+</pre></details><details class=file><summary>embedded-c-core/src/device_fsm.c</summary><pre>#include &lt;stddef.h&gt;
+
+#include &quot;device_fsm.h&quot;
+
+typedef struct
+{
+    device_state_t current_state;
+    device_event_t event;
+    device_state_t next_state;
+} device_transition_t;
+
+static const device_transition_t transitions[] =
+{
+    {
+        DEVICE_STATE_OFF,
+        DEVICE_EVENT_POWER_ON,
+        DEVICE_STATE_IDLE
+    },
+    {
+        DEVICE_STATE_IDLE,
+        DEVICE_EVENT_POWER_OFF,
+        DEVICE_STATE_OFF
+    },
+    {
+        DEVICE_STATE_IDLE,
+        DEVICE_EVENT_START,
+        DEVICE_STATE_RUNNING
+    },
+    {
+        DEVICE_STATE_IDLE,
+        DEVICE_EVENT_FAULT,
+        DEVICE_STATE_ERROR
+    },
+    {
+        DEVICE_STATE_RUNNING,
+        DEVICE_EVENT_STOP,
+        DEVICE_STATE_IDLE
+    },
+    {
+        DEVICE_STATE_RUNNING,
+        DEVICE_EVENT_POWER_OFF,
+        DEVICE_STATE_OFF
+    },
+    {
+        DEVICE_STATE_RUNNING,
+        DEVICE_EVENT_FAULT,
+        DEVICE_STATE_ERROR
+    },
+    {
+        DEVICE_STATE_ERROR,
+        DEVICE_EVENT_RESET,
+        DEVICE_STATE_IDLE
+    },
+    {
+        DEVICE_STATE_ERROR,
+        DEVICE_EVENT_POWER_OFF,
+        DEVICE_STATE_OFF
+    }
+};
+
+void device_fsm_init(
+    device_fsm_t *fsm
+)
+{
+    if (fsm == NULL)
+    {
+        return;
+    }
+
+    fsm-&gt;state = DEVICE_STATE_OFF;
+}
+
+bool device_fsm_handle_event(
+    device_fsm_t *fsm,
+    device_event_t event
+)
+{
+    size_t index;
+
+    if (fsm == NULL)
+    {
+        return false;
+    }
+
+    for (index = 0U;
+         index &lt; sizeof(transitions) / sizeof(transitions[0]);
+         index++)
+    {
+        if (transitions[index].current_state == fsm-&gt;state &amp;&amp;
+            transitions[index].event == event)
+        {
+            fsm-&gt;state = transitions[index].next_state;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+device_state_t device_fsm_get_state(
+    const device_fsm_t *fsm
+)
+{
+    if (fsm == NULL)
+    {
+        return DEVICE_STATE_INVALID;
+    }
+
+    return fsm-&gt;state;
+}
+</pre></details><details class=file><summary>embedded-c-core/tests/test_device_fsm.c</summary><pre>#include &lt;assert.h&gt;
+#include &lt;stdio.h&gt;
+
+#include &quot;device_fsm.h&quot;
+
+static void test_initialization(void)
+{
+    device_fsm_t fsm;
+
+    device_fsm_init(&amp;fsm);
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_OFF
+    );
+}
+
+static void test_normal_lifecycle(void)
+{
+    device_fsm_t fsm;
+
+    device_fsm_init(&amp;fsm);
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_POWER_ON
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_IDLE
+    );
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_START
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_RUNNING
+    );
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_STOP
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_IDLE
+    );
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_POWER_OFF
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_OFF
+    );
+}
+
+static void test_power_off_while_running(void)
+{
+    device_fsm_t fsm;
+
+    device_fsm_init(&amp;fsm);
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_POWER_ON
+    ));
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_START
+    ));
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_POWER_OFF
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_OFF
+    );
+}
+
+static void test_fault_transitions(void)
+{
+    device_fsm_t fsm;
+
+    device_fsm_init(&amp;fsm);
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_POWER_ON
+    ));
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_FAULT
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_ERROR
+    );
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_RESET
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_IDLE
+    );
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_START
+    ));
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_FAULT
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_ERROR
+    );
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_POWER_OFF
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_OFF
+    );
+}
+
+static void test_invalid_transitions(void)
+{
+    device_fsm_t fsm;
+
+    device_fsm_init(&amp;fsm);
+
+    assert(!device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_START
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_OFF
+    );
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_POWER_ON
+    ));
+
+    assert(!device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_STOP
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_IDLE
+    );
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_START
+    ));
+
+    assert(!device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_START
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_RUNNING
+    );
+
+    assert(device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_FAULT
+    ));
+
+    assert(!device_fsm_handle_event(
+        &amp;fsm,
+        DEVICE_EVENT_STOP
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_ERROR
+    );
+
+    assert(!device_fsm_handle_event(
+        &amp;fsm,
+        (device_event_t)99
+    ));
+
+    assert(
+        device_fsm_get_state(&amp;fsm) ==
+        DEVICE_STATE_ERROR
+    );
+}
+
+static void test_null_pointer_handling(void)
+{
+    device_fsm_init(NULL);
+
+    assert(!device_fsm_handle_event(
+        NULL,
+        DEVICE_EVENT_POWER_ON
+    ));
+
+    assert(
+        device_fsm_get_state(NULL) ==
+        DEVICE_STATE_INVALID
+    );
+}
+
+int main(void)
+{
+    test_initialization();
+    test_normal_lifecycle();
+    test_power_off_while_running();
+    test_fault_transitions();
+    test_invalid_transitions();
+    test_null_pointer_handling();
+
+    printf(&quot;All device FSM tests passed.\n&quot;);
+
+    return 0;
+}
+</pre></details></div><div class="lab"><small>Practice  /  02</small><h3>Test a transition</h3>
+ <p>Choose a state and an event. Predict the result, then check the response recorded from the C implementation for that pair.</p>
+ <div class="row"><label>Initial state <select id="state"></select></label><label>Event <select id="event"></select></label><button id="probe">Show decision</button></div><div id="decision" aria-live="polite"></div></div><a class="next" href="#p08">Next &nbsp; / &nbsp; From a bit to a physical pin</a></section><section id="p08"><small>08 &nbsp; / &nbsp; Firmware</small><h2>From a bit to a physical pin</h2><h4>Direct register access on the Uno R3</h4><p class="lead">Each GPIO register exposes hardware controls as bits. The firmware applies masks directly to these registers.</p><h3>Identify the three names for the connection</h3><p><code>PB5</code> is bit position 5 of Port B on the ATmega328P. The Uno labels that digital connection <code>D13</code>. Its built-in <code>L</code> LED follows the level on that line. The ON LED indicates power. RX and TX indicate communication activity.</p><figure><figcaption>Final blinking version  /  reconstructed src/main.c</figcaption><pre>#define F_CPU 16000000UL
+#include &lt;avr/io.h&gt;
+#include &lt;util/delay.h&gt;
+int main(void)
+{
+    DDRB |= (1U &lt;&lt; PB5);
+    while (1)
+    {
+        PORTB |= (1U &lt;&lt; PB5);
+        _delay_ms(500);
+        PORTB &amp;= ~(1U &lt;&lt; PB5);
+        _delay_ms(500);
+    }
+    return 0;
+}</pre></figure><h3>What each part controls</h3><div class=pair><b>Clock assumption</b><div><code>F_CPU</code> tells the delay code to calculate for 16,000,000 cycles per second. The UL suffix makes the literal unsigned long. The definition precedes the delay header. It does not configure the physical oscillator.</div></div><div class=pair><b>Register definitions</b><div><code>avr/io.h</code> selects definitions for the chosen MCU. The headers expose volatile register accesses so the compiler must honor the I/O operations. The delay routines come from avr-libc.</div></div><div class=pair><b>Direction</b><div>The DDRB write sets the direction bit once. A one configures output. In normal input mode a PORTB write can affect the pull-up instead of actively driving the line.</div></div><div class=pair><b>Value</b><div>Set bit 5 in PORTB to drive HIGH. Invert the mask and AND to drive LOW. The other bits are preserved. The endless loop makes return 0 unreachable in normal operation.</div></div><aside><b>Why did steady light persist?</b> The first LED version wrote HIGH once and ran an empty infinite loop. The output latch held the value. The next image alternated HIGH and LOW with two busy waits. Reflashing replaced the earlier application.</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>Orion-UNO-LED/examples/led_on.c</summary><pre>#include &lt;avr/io.h&gt;
+
+int main(void)
+{
+    DDRB |= (1U &lt;&lt; PB5);
+    PORTB |= (1U &lt;&lt; PB5);
+
+    while (1)
+    {
+    }
+
+    return 0;
+}
+</pre></details><details class=file><summary>Orion-UNO-LED/src/main.c</summary><pre>#define F_CPU 16000000UL
+
+#include &lt;avr/io.h&gt;
+#include &lt;util/delay.h&gt;
+
+int main(void)
+{
+    DDRB |= (1U &lt;&lt; PB5);
+
+    while (1)
+    {
+        PORTB |= (1U &lt;&lt; PB5);
+        _delay_ms(500);
+
+        PORTB &amp;= ~(1U &lt;&lt; PB5);
+        _delay_ms(500);
+    }
+
+    return 0;
+}
+</pre></details></div><a class="next" href="#p09">Next &nbsp; / &nbsp; Cross-compiling on Linux</a></section><section id="p09"><small>09 &nbsp; / &nbsp; Firmware</small><h2>Cross-compiling on Linux</h2><h4>One machine runs the compiler, another runs its output</h4><p class="lead">A remote x86-64 VMware guest running Rocky Linux 9.4 hosted the build. The target was an 8-bit AVR.</p><h3>Why the toolchain initially failed</h3><p><code>avr-gcc</code> and <code>avrdude</code> initially produced “command not found”. The configured DNF search found no matching AVR packages. You installed Arduino CLI on Linux and used its platform manager to obtain the Arduino AVR Boards package, recorded as version 1.8.8. The Linux CLI was 1.5.1.</p><figure><figcaption>Linux  /  package discovery recorded in the lesson</figcaption><pre>~/bin/arduino-cli core update-index
+~/bin/arduino-cli core install arduino:avr
+~/bin/arduino-cli core list
+find ~/.arduino15/packages/arduino/tools -type f -name avr-gcc</pre></figure><p>Running the compiler by its full path worked. You added the compiler and AVRDUDE bin directories to <code>PATH</code> in <code>~/.bashrc</code>, ran <code>source ~/.bashrc</code> and confirmed <code>avr-gcc --version</code> reported 7.3.0. This distinguishes a missing program from a shell search-path problem.</p><figure><figcaption>Linux  /  inside ~/EmbeddedJourney/projects/avr-bare-metal-control-system</figcaption><pre>avr-gcc -mmcu=atmega328p -Os -Wall -Wextra -Werror -o main.elf src/main.c
+file main.elf
+avr-size main.elf
+avr-objcopy -O ihex -R .eeprom main.elf main.hex</pre></figure><h3>Explain the artifacts</h3><div class=pair><b>avr-gcc</b><div><code>-mmcu</code> selects target-specific compilation and linking, including the MCU startup code. <code>-Os</code> optimizes for size. The command compiles and links the program using the AVR toolchain. There is no Arduino sketch build step.</div></div><div class=pair><b>main.elf</b><div>A linked Executable and Linkable Format file with AVR instructions, sections and metadata. The file command identifies the architecture. avr-size reports section sizes.</div></div><div class=pair><b>main.hex</b><div>Intel HEX is an ASCII representation of addressed data records with checksums. The command excludes the .eeprom section and exports the firmware data. No second compilation occurs.</div></div><aside><b>Build history</b> One src/main.c was edited in Nano. The direction-only version was built. Steady and blinking versions were then built and uploaded in sequence, each using the same ELF and HEX filenames. The archive preserves the two LED versions separately.</aside><a class="next" href="#p10">Next &nbsp; / &nbsp; From Linux to Windows</a></section><section id="p10"><small>10 &nbsp; / &nbsp; Deployment</small><h2>From Linux to Windows</h2><h4>The drive mapping that made the transfer possible</h4><p class="lead">Windows 11 had the USB connection to the Uno. The remote Linux VM held the new firmware image.</p><h3>Why copying was necessary</h3><p>The Remote Desktop Protocol (RDP) session gave you an interactive Linux desktop. The Uno remained attached to Windows. Redirecting a drive made a Windows directory available to the Linux session. You used Windows as the upload host.</p><div class=pair><b>01  Prepare</b><div>Create <code>C:\ArduinoTransfer</code> on Windows. In the Linux terminal, inspect <code>~/thinclient_drives</code>. Initially the only visible entry of interest was .clipboard.</div></div><div class=pair><b>02  Reconnect</b><div>Disconnect. In Windows Remote Desktop Connection (mstsc) choose Show Options, Local Resources, More, Drives and select the local C drive. Reconnect to the VM.</div></div><div class=pair><b>03  Confirm</b><div>List the redirected drives again. The C: entry now exposes the local drive through the RDP session. This is a session-specific path.</div></div><figure><figcaption>Linux  /  from the firmware project directory</figcaption><pre>ls -la ~/thinclient_drives
+cp main.hex ~/thinclient_drives/&#x27;C:&#x27;/ArduinoTransfer/
+ls -l ~/thinclient_drives/&#x27;C:&#x27;/ArduinoTransfer/</pre></figure><figure><figcaption>Windows PowerShell  /  check the destination and attached devices</figcaption><pre>Get-Item C:\ArduinoTransfer\main.hex
+cd C:\ArduinoCLI
+.\arduino-cli.exe core list
+.\arduino-cli.exe board list</pre></figure><h3>What changed on the second transfer?</h3><p>The first transferred steady-light HEX file was 406 bytes. Windows Explorer showed it under <code>C:\ArduinoTransfer\main.hex</code>. For blinking, the new build produced another file of the same name. The lesson used the following command to replace the previous copy in the transfer directory.</p><figure><figcaption>Linux  /  historical replacement command</figcaption><pre>cp -f main.hex ~/thinclient_drives/&#x27;C:&#x27;/ArduinoTransfer/main.hex</pre></figure><aside><b>Practical check</b> A stale file can upload successfully. Confirm the path and timestamp or compare file contents before uploading. The Windows copy changes a file on disk. Only a later programming operation can replace the application on the MCU.</aside><a class="next" href="#p11">Next &nbsp; / &nbsp; Programming Flash over USB</a></section><section id="p11"><small>11 &nbsp; / &nbsp; Deployment</small><h2>Programming Flash over USB</h2><h4>The Windows upload command and what happens behind it</h4><p class="lead">Arduino CLI supplied the board configuration. Your application used direct AVR C register access.</p><h3>Which port and which board?</h3><p>Windows had its own Arduino CLI executable in <code>C:\ArduinoCLI</code> and the AVR board package. The recorded Windows CLI version was 1.5.2-rc.1. The board list identified COM5 as the Uno. COM3 and COM4 were unknown. Port numbers can change.</p><figure><figcaption>Windows PowerShell  /  historical command, one line</figcaption><pre>.\arduino-cli.exe upload -p COM5 -b arduino:avr:uno --input-file C:\ArduinoTransfer\main.hex --verify</pre></figure><div class=pair><b>Port and profile</b><div><code>-p COM5</code> identifies a Windows serial endpoint. <code>-b arduino:avr:uno</code> selects the Fully Qualified Board Name (vendor, architecture and board identifier).</div></div><div class=pair><b>Input and check</b><div><code>--input-file</code> selects the already-built image. <code>--verify</code> requests a comparison of programmed contents with the image. This operation changes the application in Flash.</div></div><h3>How a standard Uno R3 processes that request</h3><div class=pair><b>01  Host tool</b><div>The installed Uno profile selects AVRDUDE, its arduino protocol and a 115200-baud serial connection. You invoked Arduino CLI, which handled the upload recipe.</div></div><div class=pair><b>02  USB bridge</b><div>The ATmega16U2 on a standard Uno R3 bridges USB to the ATmega328P serial interface. The board’s auto-reset circuit normally couples a DTR change to RESET so the bootloader has a chance to respond.</div></div><div class=pair><b>03  Bootloader</b><div>The standard Optiboot bootloader briefly accepts programming commands. It receives addressed bytes and programs pages of application Flash using the MCU’s self-programming mechanism. The PC interprets Intel HEX records.</div></div><div class=pair><b>04  Execute</b><div>The bootloader hands control to the application. The reset vector and AVR startup code establish the C environment and call main. Flash retains the program across power cycles. Execution requires power.</div></div><aside><b>Evidence boundary</b> This describes the standard Uno mechanism. The lesson records the upload with verification requested and your observation of L. The board used its installed bootloader. The application itself has no UART command interface. There was no serial trace or timing measurement.</aside><aside><b>Why Windows lists a serial port</b> The host sees the board’s USB-to-serial interface. The bootloader uses the MCU’s UART during programming. The running LED firmware contains no UART driver or application-level serial commands.</aside><a class="next" href="#p12">Next &nbsp; / &nbsp; What the compiler generated</a></section><section id="p12"><small>12 &nbsp; / &nbsp; Firmware</small><h2>What the compiler generated</h2><h4>A separate review build using the recorded compiler package</h4><p class="lead">These are new measurements from the reconstructed programs, distinct from the original board observations.</p><h3>How to read the build output</h3><div class=scroll><table><tr><th>Version</th><th>text</th><th>data</th><th>bss</th><th>ELF bytes</th><th>HEX bytes</th></tr><tr><td>Direction only</td><td>136</td><td>0</td><td>0</td><td>6788</td><td>402</td></tr><tr><td>Steady LED</td><td>138</td><td>0</td><td>0</td><td>6788</td><td>406</td></tr><tr><td>Blinking LED</td><td>176</td><td>0</td><td>0</td><td>6828</td><td>508</td></tr></table></div><p>The same AVR GCC 7.3.0 package and recorded flags reproduced the initial 136 bytes of text and 402-byte HEX. The 406-byte steady HEX also matches the original transfer note. Matching file sizes alone cannot establish identical contents.</p><p>ELF includes metadata. Intel HEX encodes addresses, data and checksums as text. The text column here measures the linked program code including startup. Zero data and bss do not imply zero SRAM use. The CPU still has a stack.</p><figure><figcaption>Review command  /  selected instructions in the blink image</figcaption><pre>avr-objdump -d main.elf
+0x80   sbi   0x04, 5     ; DDRB   configure output
+0x82   sbi   0x05, 5     ; PORTB  drive high
+0x96   cbi   0x05, 5     ; PORTB  drive low
+0xaa   rjmp  .-42        ; repeat from 0x82</pre></figure><p>The AVR header maps DDRB to I/O address 0x04 and PORTB to 0x05. On this target and build, the compiler recognized constant single-bit operations. SBI sets a bit in an I/O register. CBI clears one. The C language does not guarantee this exact sequence for every expression or MCU.</p><h3>Where is the delay?</h3><p>Between the PORTB writes, the disassembly loads a counter, decrements it and branches while it is nonzero. The code is inlined. With an assumed 16 MHz clock, a 500 ms interval corresponds to roughly eight million clock cycles.</p><div class=pair><b>Design target</b><div>Two 500 ms intervals give a nominal one-second period, approximately 1 Hz at 50% duty cycle. Instruction overhead and clock accuracy affect actual timing.</div></div><div class=pair><b>Trade-off</b><div>The main loop spends that interval busy waiting. The application contains no scheduler, interrupt handler or timer-driven LED state change.</div></div><aside><b>Interview answer</b> “I observed a steady LED and then visible blinking. I can derive the expected period from the code. Confirming frequency or jitter would require timing measurements, for example with a logic analyzer on D13.”</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>Review build  /  avr-objdump -d main.elf</summary><pre>
+main.elf:     file format elf32-avr
+
+
+Disassembly of section .text:
+
+00000000 &lt;__vectors&gt;:
+   0:	0c 94 34 00 	jmp	0x68	; 0x68 &lt;__ctors_end&gt;
+   4:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+   8:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+   c:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  10:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  14:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  18:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  1c:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  20:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  24:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  28:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  2c:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  30:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  34:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  38:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  3c:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  40:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  44:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  48:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  4c:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  50:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  54:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  58:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  5c:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  60:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+  64:	0c 94 3e 00 	jmp	0x7c	; 0x7c &lt;__bad_interrupt&gt;
+
+00000068 &lt;__ctors_end&gt;:
+  68:	11 24       	eor	r1, r1
+  6a:	1f be       	out	0x3f, r1	; 63
+  6c:	cf ef       	ldi	r28, 0xFF	; 255
+  6e:	d8 e0       	ldi	r29, 0x08	; 8
+  70:	de bf       	out	0x3e, r29	; 62
+  72:	cd bf       	out	0x3d, r28	; 61
+  74:	0e 94 40 00 	call	0x80	; 0x80 &lt;main&gt;
+  78:	0c 94 56 00 	jmp	0xac	; 0xac &lt;_exit&gt;
+
+0000007c &lt;__bad_interrupt&gt;:
+  7c:	0c 94 00 00 	jmp	0	; 0x0 &lt;__vectors&gt;
+
+00000080 &lt;main&gt;:
+  80:	25 9a       	sbi	0x04, 5	; 4
+  82:	2d 9a       	sbi	0x05, 5	; 5
+  84:	2f ef       	ldi	r18, 0xFF	; 255
+  86:	89 e6       	ldi	r24, 0x69	; 105
+  88:	98 e1       	ldi	r25, 0x18	; 24
+  8a:	21 50       	subi	r18, 0x01	; 1
+  8c:	80 40       	sbci	r24, 0x00	; 0
+  8e:	90 40       	sbci	r25, 0x00	; 0
+  90:	e1 f7       	brne	.-8      	; 0x8a &lt;main+0xa&gt;
+  92:	00 c0       	rjmp	.+0      	; 0x94 &lt;main+0x14&gt;
+  94:	00 00       	nop
+  96:	2d 98       	cbi	0x05, 5	; 5
+  98:	2f ef       	ldi	r18, 0xFF	; 255
+  9a:	89 e6       	ldi	r24, 0x69	; 105
+  9c:	98 e1       	ldi	r25, 0x18	; 24
+  9e:	21 50       	subi	r18, 0x01	; 1
+  a0:	80 40       	sbci	r24, 0x00	; 0
+  a2:	90 40       	sbci	r25, 0x00	; 0
+  a4:	e1 f7       	brne	.-8      	; 0x9e &lt;main+0x1e&gt;
+  a6:	00 c0       	rjmp	.+0      	; 0xa8 &lt;main+0x28&gt;
+  a8:	00 00       	nop
+  aa:	eb cf       	rjmp	.-42     	; 0x82 &lt;main+0x2&gt;
+
+000000ac &lt;_exit&gt;:
+  ac:	f8 94       	cli
+
+000000ae &lt;__stop_program&gt;:
+  ae:	ff cf       	rjmp	.-2      	; 0xae &lt;__stop_program&gt;
+</pre></details></div><a class="next" href="#p13">Next &nbsp; / &nbsp; How a command becomes a CSV row</a></section><section id="p13"><small>13 &nbsp; / &nbsp; Logging</small><h2>How a command becomes a CSV row</h2><h4>One host process per scenario</h4><p class="lead">The C executable links device_log.c, command_parser.c and device_fsm.c. Other modules run in their own tests.</p><h3>Who opens each file?</h3><p>The root Makefile builds <code>build/device_log</code>. Python opens <code>demo/commands.txt</code> for reading and starts the C process with that file connected to standard input. It passes a fresh output pathname as <code>argv[1]</code>. The C program uses <code>fopen(path, &quot;wx&quot;)</code> for exclusive creation, so an existing file causes an error.</p><figure><figcaption>The C logger  /  the decision and the record</figcaption><pre>device_state_t before = device_fsm_get_state(&amp;fsm);
+bool accepted = device_fsm_handle_event(&amp;fsm, event);
+device_state_t after = device_fsm_get_state(&amp;fsm);
+
+if (fprintf(log, &quot;%u,%s,%s,%s,%d\n&quot;, step, events[event],
+            states[before], states[after], accepted) &lt; 0)
+{
+    return false;
+}</pre></figure><h3>What must happen before the decision?</h3><div class=pair><b>01  Read</b><div>Initialize a new FSM in OFF and write the CSV header. Use fgets with a 128-byte buffer. For text input the logger rejects a read longer than 126 bytes, including any newline. This also rejects a full 127-byte fragment.</div></div><div class=pair><b>02  Validate</b><div>Parse in place and require one exact uppercase event name without arguments. The mapping table uses enum values as array indexes. A successful string match produces the typed event.</div></div><div class=pair><b>03  Capture</b><div>Save the state by value before calling the handler. Call it exactly once. Read the resulting state and format the step, event, two state names and the Boolean acceptance flag.</div></div><figure><figcaption>Third input line  /  a recognized event</figcaption><pre>step,event_name,state_before,state_after,accepted
+3,START,RUNNING,RUNNING,0</pre></figure><p>The printf conversion <code>%u</code> prints the unsigned step, <code>%s</code> prints each known name and <code>%d</code> prints the promoted Boolean as 0 or 1. These controlled names have no embedded commas or newlines. Arbitrary text would require proper CSV escaping.</p><aside><b>Failure boundary</b> A rejected transition is valid data. An unknown name, empty input, an I/O failure or an invalid line yields a failed process. The writer checks fprintf, ferror and fclose. A final close may expose a buffered write failure.</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>Makefile</summary><pre>CC := gcc
+CFLAGS := -std=c11 -Wall -Wextra -Werror -pedantic
+CORE := embedded-c-core
+SOURCES := demo/device_log.c $(CORE)/src/command_parser.c $(CORE)/src/device_fsm.c
+HEADERS := $(CORE)/include/command_parser.h $(CORE)/include/device_fsm.h
+
+.PHONY: demo report test
+demo: build/device_log
+	python3 demo/run.py
+	python3 demo/report.py
+
+build/device_log: $(SOURCES) $(HEADERS)
+	mkdir -p build
+	$(CC) $(CFLAGS) -I$(CORE)/include $(SOURCES) -o $@
+
+report:
+	python3 demo/report.py
+
+test:
+	$(MAKE) -C $(CORE) test
+</pre></details><details class=file><summary>demo/device_log.c</summary><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+#include &quot;command_parser.h&quot;
+#include &quot;device_fsm.h&quot;
+
+/* Names in the log match the enum values in device_fsm.h. */
+static const char *const states[] = {
+    [DEVICE_STATE_OFF] = &quot;OFF&quot;,
+    [DEVICE_STATE_IDLE] = &quot;IDLE&quot;,
+    [DEVICE_STATE_RUNNING] = &quot;RUNNING&quot;,
+    [DEVICE_STATE_ERROR] = &quot;ERROR&quot;
+};
+
+static const char *const events[] = {
+    [DEVICE_EVENT_POWER_ON] = &quot;POWER_ON&quot;,
+    [DEVICE_EVENT_POWER_OFF] = &quot;POWER_OFF&quot;,
+    [DEVICE_EVENT_START] = &quot;START&quot;,
+    [DEVICE_EVENT_STOP] = &quot;STOP&quot;,
+    [DEVICE_EVENT_FAULT] = &quot;FAULT&quot;,
+    [DEVICE_EVENT_RESET] = &quot;RESET&quot;
+};
+
+static bool read_event(char *line, device_event_t *event)
+{
+    parsed_command_t cmd;
+    if (!command_parser_parse(line, &amp;cmd) || cmd.argument_count != 0U)
+    {
+        return false;
+    }
+
+    for (size_t i = 0; i &lt; sizeof(events) / sizeof(events[0]); i++)
+    {
+        if (strcmp(cmd.command, events[i]) == 0)
+        {
+            *event = (device_event_t)i;
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool record_run(FILE *log)
+{
+    device_fsm_t fsm;
+    device_fsm_init(&amp;fsm);
+    if (fprintf(log, &quot;step,event_name,state_before,state_after,accepted\n&quot;) &lt; 0)
+    {
+        return false;
+    }
+
+    char line[128];
+    unsigned step = 0;
+    while (fgets(line, sizeof(line), stdin) != NULL)
+    {
+        step++;
+        device_event_t event;
+        if (strlen(line) &gt; 126U || !read_event(line, &amp;event))
+        {
+            fprintf(stderr, &quot;Invalid input on line %u. Expected one known event.\n&quot;, step);
+            return false;
+        }
+
+        device_state_t before = device_fsm_get_state(&amp;fsm);
+        bool accepted = device_fsm_handle_event(&amp;fsm, event);
+        device_state_t after = device_fsm_get_state(&amp;fsm);
+
+        if (fprintf(log, &quot;%u,%s,%s,%s,%d\n&quot;, step, events[event],
+                    states[before], states[after], accepted) &lt; 0)
+        {
+            return false;
+        }
+    }
+    return !ferror(stdin) &amp;&amp; step &gt; 0U;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc != 2)
+    {
+        fprintf(stderr, &quot;Usage: device_log NEW_LOG.csv &lt; demo/commands.txt\n&quot;);
+        return 1;
+    }
+    FILE *log = fopen(argv[1], &quot;wx&quot;);
+    if (log == NULL)
+    {
+        perror(argv[1]);
+        return 1;
+    }
+    bool ok = record_run(log);
+    if (fclose(log) != 0 || !ok)
+    {
+        fprintf(stderr, &quot;Cannot complete log. Check input and file permissions.\n&quot;);
+        return 1;
+    }
+    return 0;
+}
+</pre></details><details class=file><summary>demo/commands.txt</summary><pre>POWER_ON
+START
+START
+FAULT
+START
+RESET
+START
+STOP
+POWER_OFF
+</pre></details><details class=file><summary>examples/events.csv</summary><pre>step,event_name,state_before,state_after,accepted
+1,POWER_ON,OFF,IDLE,1
+2,START,IDLE,RUNNING,1
+3,START,RUNNING,RUNNING,0
+4,FAULT,RUNNING,ERROR,1
+5,START,ERROR,ERROR,0
+6,RESET,ERROR,IDLE,1
+7,START,IDLE,RUNNING,1
+8,STOP,RUNNING,IDLE,1
+9,POWER_OFF,IDLE,OFF,1
+</pre></details></div><a class="next" href="#p14">Next &nbsp; / &nbsp; Where SQLite came from</a></section><section id="p14"><small>14 &nbsp; / &nbsp; Database</small><h2>Where SQLite came from</h2><h4>An in-process database engine accessed from Python</h4><p class="lead">SQL is a language. SQLite is a C library that implements a relational database engine. Python supplies an interface.</p><h3>A direct answer to “Did you install a database server?”</h3><blockquote>“The importer uses Python’s standard-library sqlite3 module. My Python runtime provides access to the SQLite library. The database engine runs inside that Python process. For this local demo I only needed a database file, with no separate service, network listener or database credentials.”</blockquote><figure><figcaption>Check the runtime  /  Linux, or use py on Windows</figcaption><pre>python3 -c &quot;import sqlite3; print(sqlite3.sqlite_version)&quot;</pre></figure><p>The result is the linked SQLite engine version. The module is normally supplied with Python, but some builds omit it. The standalone sqlite3 shell is optional. No pip database driver is required with a working standard installation. This project uses UPSERT, available in SQLite 3.24.0 and later.</p><h3>Three things named in the code</h3><div class=pair><b>sqlite3.connect</b><div>Opens <code>build/device.db</code> in the project directory and normally creates it when absent. A connection exposes execute, commit, rollback and close operations.</div></div><div class=pair><b>schema.sql</b><div>Contains CREATE TABLE IF NOT EXISTS statements. Running the script sets up tables for a new file. This does not migrate an incompatible older schema.</div></div><div class=pair><b>queries.sql</b><div>Contains four SELECT statements. report.py reads them, detects complete statements, executes them against a connection opened in read-only mode and prints column labels and rows.</div></div><h3>Which database am I looking at?</h3><p>A fresh copy ships with <code>examples/device.db</code>. The report chooses it when no live <code>build/device.db</code> exists. After the first successful full run, subsequent reports use the live file. The example is separate from your new history. Check the first line of the report.</p><aside><b>Why keep both formats?</b> CSV is the inspectable record of one run. SQLite adds constraints, transactions, an index and multi-run analysis. The local, single-writer workload does not need a separate database server. Multiple concurrent writers would require further design.</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>demo/report.py</summary><pre>&quot;&quot;&quot;Run the SELECTs on the local database, or use the included example before the first run.&quot;&quot;&quot;
+import sqlite3
+from pathlib import Path
+
+demo = Path(__file__).resolve().parent
+database = demo.parent / &quot;build&quot; / &quot;device.db&quot;
+if not database.exists():
+    database = demo.parent / &quot;examples&quot; / &quot;device.db&quot;
+
+print(&quot;Reading&quot;, database.parent.name + &quot;/&quot; + database.name)
+db = sqlite3.connect(database.as_uri() + &quot;?mode=ro&quot;, uri=True)
+try:
+    query = &quot;&quot;
+    for line in (demo / &quot;queries.sql&quot;).read_text(encoding=&quot;utf-8&quot;).splitlines():
+        query += line + &quot;\n&quot;
+        if sqlite3.complete_statement(query):
+            result = db.execute(query)
+            print(&quot;\n&quot; + query.strip().splitlines()[0].lstrip(&quot;- &quot;))
+            print(&quot; | &quot;.join(column[0] for column in result.description))
+            for row in result:
+                print(&quot; | &quot;.join(map(str, row)))
+            query = &quot;&quot;
+finally:
+    db.close()
+</pre></details></div><a class="next" href="#p15">Next &nbsp; / &nbsp; Keys, imports and failures</a></section><section id="p15"><small>15 &nbsp; / &nbsp; Database</small><h2>Keys, imports and failures</h2><h4>A five-column file becomes a six-column event record</h4><p class="lead">The run identifier is generated by Python once, before the C process starts. It is shared by all steps in that run.</p><figure><figcaption>demo/run.py  /  UTC identifier</figcaption><pre>run_id = datetime.now(timezone.utc).strftime(&quot;%Y%m%dT%H%M%S%fZ&quot;)</pre></figure><figure><figcaption>Example  /  the same event in the file and database</figcaption><pre>CSV     3,START,RUNNING,RUNNING,0
+SQLite  20261218T171855417969Z,3,START,RUNNING,RUNNING,0</pre></figure><h3>Why use a composite key?</h3><p>Each event belongs to a run and has a positive integer step. The primary key <code>(run_id, step)</code> allows step 3 in many runs while rejecting two step-3 rows within one run. All six fields are required. A check restricts accepted to 0 or 1. Another check requires a rejected event to preserve its state.</p><figure><figcaption>The relevant constraints in demo/schema.sql</figcaption><pre>PRIMARY KEY (run_id, step),
+CHECK (accepted = 1 OR state_before = state_after)</pre></figure><p>The table enforces basic consistency. Whether a given event is legal in a given state remains the C state machine’s responsibility. The check above alone cannot validate an accepted transition.</p><h3>What Python does in order</h3><div class=pair><b>01  Run</b><div>Build a .part filename from the UTC identifier. Start the C executable with subprocess.run and check=True. On failure the exception stops the import. A partial file may remain. On success rename the file to .csv.</div></div><div class=pair><b>02  Insert</b><div>csv.DictReader maps header names to strings. Convert step and accepted to integers. Bind six values to six question marks in an INSERT. Binding passes data separately from SQL syntax.</div></div><div class=pair><b>03  Upsert</b><div>Load the two manual observations by test_id. ON CONFLICT DO UPDATE refreshes those records on a repeat run. It does not append duplicate hardware tests.</div></div><div class=pair><b>04  Commit</b><div>Under the connection’s default transaction handling, the first INSERT opens a transaction. The with block commits both data imports together on success and rolls them back on error. A finally block closes the connection.</div></div><aside><b>Failure boundary</b> Schema creation precedes the data transaction. The file rename is a filesystem operation. A failed import can leave a completed CSV and empty tables. File and database changes are not one atomic operation.</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>demo/run.py</summary><pre>&quot;&quot;&quot;Run the C example on the PC. Store the event file and the lab notes in SQLite.&quot;&quot;&quot;
+import csv
+import sqlite3
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+demo = Path(__file__).resolve().parent
+build = demo.parent / &quot;build&quot;
+logs = build / &quot;logs&quot;
+logs.mkdir(parents=True, exist_ok=True)
+
+# One identifier per run, shared by every step of this run.
+run_id = datetime.now(timezone.utc).strftime(&quot;%Y%m%dT%H%M%S%fZ&quot;)
+log = logs / (run_id + &quot;.csv&quot;)
+if log.exists():
+    raise FileExistsError(f&quot;Log already exists for {run_id}&quot;)
+partial = log.with_suffix(&quot;.part&quot;)
+with (demo / &quot;commands.txt&quot;).open(&quot;rb&quot;) as commands:
+    subprocess.run([str(build / &quot;device_log&quot;), str(partial)], stdin=commands, check=True)
+partial.rename(log)  # Only completed C runs get a .csv extension.
+
+db_path = build / &quot;device.db&quot;
+db = sqlite3.connect(db_path)
+try:
+    db.executescript((demo / &quot;schema.sql&quot;).read_text(encoding=&quot;utf-8&quot;))
+    with db:  # Commit both imports together, or roll back both on failure.
+        with log.open(newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as file:
+            for row in csv.DictReader(file):
+                db.execute(
+                    &quot;&quot;&quot;INSERT INTO device_events
+                       (run_id, step, event_name, state_before, state_after, accepted)
+                       VALUES (?, ?, ?, ?, ?, ?)&quot;&quot;&quot;,
+                    (run_id, int(row[&quot;step&quot;]), row[&quot;event_name&quot;], row[&quot;state_before&quot;],
+                     row[&quot;state_after&quot;], int(row[&quot;accepted&quot;])),
+                )
+
+        # The PC does not measure the LED. These are the user&#x27;s earlier observations.
+        with (demo / &quot;led_observations.csv&quot;).open(newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as file:
+            for row in csv.DictReader(file):
+                db.execute(
+                    &quot;&quot;&quot;INSERT INTO led_observations (test_id, firmware, expected, observed)
+                       VALUES (?, ?, ?, ?)
+                       ON CONFLICT(test_id) DO UPDATE SET
+                         firmware = excluded.firmware, expected = excluded.expected,
+                         observed = excluded.observed&quot;&quot;&quot;,
+                    (int(row[&quot;test_id&quot;]), row[&quot;firmware&quot;], row[&quot;expected&quot;], row[&quot;observed&quot;]),
+                )
+finally:
+    db.close()
+
+print(&quot;Run ID (UTC):&quot;, run_id)
+print(&quot;CSV:&quot;, log)
+print(&quot;Database:&quot;, db_path)
+</pre></details><details class=file><summary>demo/schema.sql</summary><pre>-- One row for each known event processed by the host state machine.
+CREATE TABLE IF NOT EXISTS device_events (
+    run_id       TEXT    NOT NULL,
+    step         INTEGER NOT NULL CHECK (step &gt; 0),
+    event_name   TEXT    NOT NULL,
+    state_before TEXT    NOT NULL,
+    state_after  TEXT    NOT NULL,
+    accepted     INTEGER NOT NULL CHECK (accepted IN (0, 1)),
+    PRIMARY KEY (run_id, step),
+    CHECK (accepted = 1 OR state_before = state_after)
+);
+
+-- Two manual observations from the lab notes, independent of all PC runs.
+CREATE TABLE IF NOT EXISTS led_observations (
+    test_id  INTEGER PRIMARY KEY,
+    firmware TEXT NOT NULL,
+    expected TEXT NOT NULL,
+    observed TEXT NOT NULL
+);
+</pre></details><details class=file><summary>demo/led_observations.csv</summary><pre>test_id,firmware,expected,observed
+1,led_on.c,STEADY_ON,STEADY_ON
+2,main.c,BLINK,BLINK
+</pre></details></div><a class="next" href="#p16">Next &nbsp; / &nbsp; Reconstructing a run</a></section><section id="p16"><small>16 &nbsp; / &nbsp; SQL analysis</small><h2>Reconstructing a run</h2><h4>Queries 1 and 2</h4><p class="lead">Start with the order of events. Then count rejections by the state in which each request arrived.</p><figure><figcaption>01  /  demo/queries.sql</figcaption><pre>SELECT step, event_name, state_before, state_after, accepted
+FROM device_events
+WHERE run_id = (SELECT MAX(run_id) FROM device_events)
+ORDER BY step;</pre></figure><div class=scroll><table><tr><th>step</th><th>event_name</th><th>state_before</th><th>state_after</th><th>accepted</th></tr><tr><td>1</td><td>POWER_ON</td><td>OFF</td><td>IDLE</td><td>1</td></tr><tr><td>2</td><td>START</td><td>IDLE</td><td>RUNNING</td><td>1</td></tr><tr class=reject><td>3</td><td>START</td><td>RUNNING</td><td>RUNNING</td><td>0</td></tr><tr><td>4</td><td>FAULT</td><td>RUNNING</td><td>ERROR</td><td>1</td></tr><tr class=reject><td>5</td><td>START</td><td>ERROR</td><td>ERROR</td><td>0</td></tr><tr><td>6</td><td>RESET</td><td>ERROR</td><td>IDLE</td><td>1</td></tr><tr><td>7</td><td>START</td><td>IDLE</td><td>RUNNING</td><td>1</td></tr><tr><td>8</td><td>STOP</td><td>RUNNING</td><td>IDLE</td><td>1</td></tr><tr><td>9</td><td>POWER_OFF</td><td>IDLE</td><td>OFF</td><td>1</td></tr></table></div><h3>What does MAX compare?</h3><p><code>run_id</code> has TEXT affinity. MAX uses text ordering under the default BINARY collation. With fixed-width UTC fields, year comes before month, day and time. T separates date and time. The final Z denotes UTC. Both characters compare equal at their fixed positions.</p><p>For <code>20261218T110647226793Z</code> and <code>20261218T110647272462Z</code>, the second identifier is later because 272462 microseconds exceeds 226793. This ordering assumes a consistent format and clock. The timestamp represents run start. It does not guarantee uniqueness if the clock repeats.</p><figure><figcaption>02  /  demo/queries.sql</figcaption><pre>SELECT state_before, event_name, COUNT(*) AS rejections
+FROM device_events
+WHERE run_id = (SELECT MAX(run_id) FROM device_events)
+  AND accepted = 0
+GROUP BY state_before, event_name
+ORDER BY rejections DESC, state_before, event_name;</pre></figure><div class=scroll><table><tr><th>state_before</th><th>event_name</th><th>rejections</th></tr><tr><td>ERROR</td><td>START</td><td>1</td></tr><tr><td>RUNNING</td><td>START</td><td>1</td></tr></table></div><p><code>WHERE</code> keeps rejections from the latest run. <code>GROUP BY</code> forms a group for each previous state and event. <code>COUNT(*)</code> counts its rows. <code>ORDER BY</code> sorts by descending count and resolves ties by name. START appears four times, accepted at steps 2 and 7 and rejected at 3 and 5.</p><div class="lab"><small>Practice  /  03</small><h3>Walk through all nine steps</h3>
+ <p>Choose a step to see the original event, its row in the file and the record in SQLite.</p><div id="steps" class="row"></div><div id="one" aria-live="polite"></div></div><a class="next" href="#p17">Next &nbsp; / &nbsp; Comparing runs and observations</a></section><section id="p17"><small>17 &nbsp; / &nbsp; SQL analysis</small><h2>Comparing runs and observations</h2><h4>Queries 3 and 4</h4><p class="lead">One report presents two independent sources of evidence. A row in one table does not identify a row in the other.</p><figure><figcaption>03  /  demo/queries.sql</figcaption><pre>SELECT run_id, COUNT(*) AS attempts, SUM(accepted) AS accepted_count,
+       COUNT(*) - SUM(accepted) AS rejected_count
+FROM device_events
+GROUP BY run_id
+ORDER BY run_id DESC;</pre></figure><div class=scroll><table><tr><th>run_id</th><th>attempts</th><th>accepted_count</th><th>rejected_count</th></tr><tr><td>20261218T171855417969Z</td><td>9</td><td>7</td><td>2</td></tr></table></div><p>Every row represents one recognized event. Because accepted is constrained to 0 or 1, summing it counts the accepted events. Subtracting that sum from all attempts counts rejections. The sample contains nine attempts, seven accepts and two rejections.</p><h3>Why keep accepted events in the input?</h3><p>Filtering with <code>WHERE accepted = 0</code> before grouping would remove accepted events from the denominator. A run with no rejections would disappear. A separate four-step check using POWER_ON, START, STOP and POWER_OFF returned four accepted and zero rejected.</p><figure><figcaption>04  /  demo/queries.sql</figcaption><pre>SELECT test_id, firmware, expected, observed,
+       CASE WHEN expected = observed THEN &#x27;PASS&#x27; ELSE &#x27;REVIEW&#x27; END AS result
+FROM led_observations
+ORDER BY test_id;</pre></figure><div class=scroll><table><tr><th>test_id</th><th>firmware</th><th>expected</th><th>observed</th><th>result</th></tr><tr><td>1</td><td>led_on.c</td><td>STEADY_ON</td><td>STEADY_ON</td><td>PASS</td></tr><tr><td>2</td><td>main.c</td><td>BLINK</td><td>BLINK</td><td>PASS</td></tr></table></div><p>The expected and observed values come from two documented physical checks. CASE assigns PASS when these strings match. This compares recorded labels. The database did not observe an electrical signal, measure the blink period or verify the Flash image.</p><h3>Would you JOIN the two tables?</h3><p>The row with <code>test_id = 1</code> refers to the steady firmware observation. The event with <code>step = 1</code> is a simulated POWER_ON. An equality between these numbers is coincidental. The data contains no shared relationship that would support a meaningful join.</p><aside><b>If asked about performance</b> The composite primary key provides an index starting with run_id. In this review, EXPLAIN QUERY PLAN used that index to find the run and temporary B-trees for grouping and sorting. Plans can change with data, indexes and SQLite versions.</aside><div class=files><h3>Read the implementation</h3><details class=file><summary>demo/queries.sql</summary><pre>-- 1. Read the latest run in execution order.
+SELECT step, event_name, state_before, state_after, accepted
+FROM device_events
+WHERE run_id = (SELECT MAX(run_id) FROM device_events)
+ORDER BY step;
+
+-- 2. For each state, which events were rejected in that run?
+SELECT state_before, event_name, COUNT(*) AS rejections
+FROM device_events
+WHERE run_id = (SELECT MAX(run_id) FROM device_events)
+  AND accepted = 0
+GROUP BY state_before, event_name
+ORDER BY rejections DESC, state_before, event_name;
+
+-- 3. Compare all saved runs, including those without any rejections.
+SELECT run_id, COUNT(*) AS attempts, SUM(accepted) AS accepted_count,
+       COUNT(*) - SUM(accepted) AS rejected_count
+FROM device_events
+GROUP BY run_id
+ORDER BY run_id DESC;
+
+-- 4. Compare the expected behaviour with the two manual observations.
+SELECT test_id, firmware, expected, observed,
+       CASE WHEN expected = observed THEN &#x27;PASS&#x27; ELSE &#x27;REVIEW&#x27; END AS result
+FROM led_observations
+ORDER BY test_id;
+</pre></details><details class=file><summary>examples/report.txt</summary><pre>Reading examples/device.db
+
+1. Read the latest run in execution order.
+step | event_name | state_before | state_after | accepted
+1 | POWER_ON | OFF | IDLE | 1
+2 | START | IDLE | RUNNING | 1
+3 | START | RUNNING | RUNNING | 0
+4 | FAULT | RUNNING | ERROR | 1
+5 | START | ERROR | ERROR | 0
+6 | RESET | ERROR | IDLE | 1
+7 | START | IDLE | RUNNING | 1
+8 | STOP | RUNNING | IDLE | 1
+9 | POWER_OFF | IDLE | OFF | 1
+
+2. For each state, which events were rejected in that run?
+state_before | event_name | rejections
+ERROR | START | 1
+RUNNING | START | 1
+
+3. Compare all saved runs, including those without any rejections.
+run_id | attempts | accepted_count | rejected_count
+20261218T171855417969Z | 9 | 7 | 2
+
+4. Compare the expected behaviour with the two manual observations.
+test_id | firmware | expected | observed | result
+1 | led_on.c | STEADY_ON | STEADY_ON | PASS
+2 | main.c | BLINK | BLINK | PASS
+</pre></details></div><a class="next" href="#p18">Next &nbsp; / &nbsp; A five-minute walkthrough</a></section><section id="p18"><small>18 &nbsp; / &nbsp; Practice</small><h2>A five-minute walkthrough</h2><h4>What you can show without reconnecting the Uno</h4><p class="lead">Use an extracted copy of Project-Orion. Run commands from the directory containing START_HERE.txt.</p><h3>First read the existing report</h3><figure><figcaption>Windows PowerShell  /  with the Python launcher</figcaption><pre>py demo\report.py</pre></figure><figure><figcaption>Linux  /  alternative for the same report</figcaption><pre>python3 demo/report.py</pre></figure><p>This executes only the four queries. If you have no local Python runtime, open <code>examples/report.txt</code> directly. The first record is POWER_ON from OFF to IDLE. The last is POWER_OFF from IDLE to OFF. Rehearse the following three consecutive decisions.</p><div class=pair><b>Step 3</b><div>A second START arrives while running. It is a known event with no matching transition. The event is rejected and the state is preserved.</div></div><div class=pair><b>Step 4</b><div>A FAULT arrives while running. The FSM recognizes it and enters ERROR. An acceptance flag of 1 means the report was handled correctly, even though the new state represents a fault.</div></div><div class=pair><b>Step 5</b><div>START is blocked in ERROR. RESET at step 6 returns to IDLE, so the next START can succeed.</div></div><h3>Then change one input in a practice copy</h3><figure><figcaption>Linux  /  GCC, Make, Python 3.8+ and SQLite 3.24+</figcaption><pre>make test
+make demo
+# In demo/commands.txt change line 3 from START to STOP and save.
+make demo
+make report</pre></figure><div class=scroll><table><tr><th>Controlled run</th><th>Attempts</th><th>Accepted</th><th>Rejected</th></tr><tr><td>Original commands</td><td>9</td><td>7</td><td>2</td></tr><tr><td>Line 3 changed to STOP</td><td>9</td><td>8</td><td>1</td></tr></table></div><p>STOP is legal when RUNNING. FAULT is also legal from IDLE, so the subsequent START in ERROR is still rejected. Both runs remain in the live database. The two manual observations stay at two. Restore the original third line after practice.</p><aside><b>What to say</b> “I can trace the change to one transition rule and verify its effect in a grouped SQL report.” Use first person for checks you have actually performed. The figures here were independently reproduced for this guide.</aside><div class="lab"><small>Practice  /  04</small><h3>Predict the SQL results</h3>
+ <p>These are stored results from three successful validation runs. Changing the selection only shows the recorded results. The exercise never connects to a board.</p><label>Latest run in history <select id="sample"><option>1 • Original sequence</option><option>2 • STOP on line 3</option><option>3 • Four legal events</option></select></label>
+ <div id="summary" aria-live="polite"></div></div><a class="next" href="#p19">Next &nbsp; / &nbsp; Follow-up questions</a></section><section id="p19"><small>19 &nbsp; / &nbsp; Interview</small><h2>Follow-up questions</h2><h4>Short answers grounded in the implementation</h4><p class="lead">Start with the decision, give one observable example and state its limit. Use your own words.</p><details class="qa"><summary>Did your library control the physical LED?</summary><p>The firmware used the same masking technique I practiced in Bit Utilities. It accessed DDRB and PORTB through avr-libc. The host executable links the command parser and state machine. I kept these experiments independent.</p></details><details class="qa"><summary>What was the most useful debugging step?</summary><p>I separated the build host from the upload host. Linux had produced the correct file, but I could initially see only .clipboard in the redirected-drive directory. I enabled drive redirection in the RDP client, reconnected and verified the file on both sides before uploading it from Windows.</p></details><details class="qa"><summary>Could the LED blink if Windows disconnected?</summary><p>The MCU stores its application in nonvolatile Flash. It runs as long as it has power and starts again after reset. Disconnecting the only USB power source turns the board off. The remote desktop does not need to stay open.</p></details><details class="qa"><summary>What would you check if the upload succeeded but L stayed on?</summary><p>I would confirm I was observing L, inspect the source and the timestamp of the transferred HEX, verify the selected board and port, then inspect the actual PORTB writes and clock assumption. A successful readback can still confirm an older image.</p></details><details class="qa"><summary>Did you implement a real-time controller?</summary><p>This is bare-metal GPIO control with a blocking delay. The application demonstrates nominal periodic behavior. No deadlines, worst-case latency or jitter were measured. The host event log records order within a run, not response times.</p></details><details class="qa"><summary>Which parts did you implement, configure or extend?</summary><p>Name your actual contribution. Separate the lab work, the later assisted logging extension and the vendor tools. Explain a design choice you understand. Never imply that using Arduino CLI means you wrote the bootloader or that a host report is live telemetry.</p></details><h3>Evidence and references</h3><div class=ref><a href="https://github.com/AvivMusai/embedded-c-core/tree/e31d02fcc70711fa4c591059eaf29a87064654df" target="_blank" rel="noopener">C library at e31d02f</a> <a href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">Uno R3</a> <a href="https://downloads.arduino.cc/cores/staging/avr-1.8.8.tar.bz2" target="_blank" rel="noopener">AVR 1.8.8 profile</a> <a href="https://docs.arduino.cc/arduino-cli/commands/upload/" target="_blank" rel="noopener">Arduino CLI upload</a> <a href="https://avrdudes.github.io/avr-libc/avr-libc-user-manual/group__util__delay.html" target="_blank" rel="noopener">avr-libc delays</a> <a href="https://www.sqlite.org/about.html" target="_blank" rel="noopener">SQLite</a> <a href="https://docs.python.org/3/library/sqlite3.html" target="_blank" rel="noopener">Python sqlite3</a> </div><aside><b>Review scope</b> The original lesson supplies the hardware observations. The AVR build, disassembly, exhaustive byte checks, full transition matrix and failure experiments were independently produced for this guide. No new hardware upload was performed.</aside><a class="next" href="#p01">Back to the introduction</a></section></main></div>
+<script>const evidence={"matrix": [["IDLE", null, null, null, null, null], [null, "OFF", "RUNNING", null, "ERROR", null], [null, "OFF", null, "IDLE", "ERROR", null], [null, "OFF", null, null, null, "IDLE"]], "states": ["OFF", "IDLE", "RUNNING", "ERROR"], "events": ["POWER_ON", "POWER_OFF", "START", "STOP", "FAULT", "RESET"], "queries": ["-- 1. Read the latest run in execution order.\nSELECT step, event_name, state_before, state_after, accepted\nFROM device_events\nWHERE run_id = (SELECT MAX(run_id) FROM device_events)\nORDER BY step;", "-- 2. For each state, which events were rejected in that run?\nSELECT state_before, event_name, COUNT(*) AS rejections\nFROM device_events\nWHERE run_id = (SELECT MAX(run_id) FROM device_events)\n  AND accepted = 0\nGROUP BY state_before, event_name\nORDER BY rejections DESC, state_before, event_name;", "-- 3. Compare all saved runs, including those without any rejections.\nSELECT run_id, COUNT(*) AS attempts, SUM(accepted) AS accepted_count,\n       COUNT(*) - SUM(accepted) AS rejected_count\nFROM device_events\nGROUP BY run_id\nORDER BY run_id DESC;", "-- 4. Compare the expected behaviour with the two manual observations.\nSELECT test_id, firmware, expected, observed,\n       CASE WHEN expected = observed THEN 'PASS' ELSE 'REVIEW' END AS result\nFROM led_observations\nORDER BY test_id;"], "data": [[[1, "POWER_ON", "OFF", "IDLE", 1], [2, "START", "IDLE", "RUNNING", 1], [3, "START", "RUNNING", "RUNNING", 0], [4, "FAULT", "RUNNING", "ERROR", 1], [5, "START", "ERROR", "ERROR", 0], [6, "RESET", "ERROR", "IDLE", 1], [7, "START", "IDLE", "RUNNING", 1], [8, "STOP", "RUNNING", "IDLE", 1], [9, "POWER_OFF", "IDLE", "OFF", 1]], [["ERROR", "START", 1], ["RUNNING", "START", 1]], [["20261218T171855417969Z", 9, 7, 2]], [[1, "led_on.c", "STEADY_ON", "STEADY_ON", "PASS"], [2, "main.c", "BLINK", "BLINK", "PASS"]]], "alt": [[[1, "POWER_ON", "OFF", "IDLE", 1], [2, "START", "IDLE", "RUNNING", 1], [3, "STOP", "RUNNING", "IDLE", 1], [4, "FAULT", "IDLE", "ERROR", 1], [5, "START", "ERROR", "ERROR", 0], [6, "RESET", "ERROR", "IDLE", 1], [7, "START", "IDLE", "RUNNING", 1], [8, "STOP", "RUNNING", "IDLE", 1], [9, "POWER_OFF", "IDLE", "OFF", 1]], [["ERROR", "START", 1]], [["20261219T134438086303Z", 9, 8, 1], ["20261219T134437993519Z", 9, 7, 2]], [[1, "led_on.c", "STEADY_ON", "STEADY_ON", "PASS"], [2, "main.c", "BLINK", "BLINK", "PASS"]]], "noerrors": [[[1, "POWER_ON", "OFF", "IDLE", 1], [2, "START", "IDLE", "RUNNING", 1], [3, "STOP", "RUNNING", "IDLE", 1], [4, "POWER_OFF", "IDLE", "OFF", 1]], [], [["20261219T134438216789Z", 4, 4, 0], ["20261219T134438086303Z", 9, 8, 1], ["20261219T134437993519Z", 9, 7, 2]], [[1, "led_on.c", "STEADY_ON", "STEADY_ON", "PASS"], [2, "main.c", "BLINK", "BLINK", "PASS"]]]};
+const $=id=>document.getElementById(id);
+const el=(id,str)=>$(id).innerHTML=str;
+const contents=$('menu'),toggle=$('toggle');
+function menuOpen(open){contents.classList.toggle("open",open);toggle.setAttribute('aria-expanded',open);}
+toggle.onclick=()=>menuOpen(!contents.classList.contains("open"));
+contents.onclick=e=>{if(e.target.closest('a')) menuOpen(false)};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){menuOpen(false);toggle.focus()}});
+const selectors=[...document.querySelectorAll('section')],anav=[...document.querySelectorAll('nav a')];
+let focus=-1;
+function locationUpdate(){
+ let k=0;selectors.forEach((s,i)=>{if(s.getBoundingClientRect().top<140)k=i});
+ if(k!==focus){focus=k;anav.forEach((a,i)=>a.classList.toggle("active",i===k));const nav=anav[k],r=nav.getBoundingClientRect();if(r.bottom>window.innerHeight-10||r.top<61)contents.scrollTop=nav.offsetTop-contents.clientHeight/2}
+}
+locationUpdate();window.addEventListener("scroll",locationUpdate,{passive:true});
+const table=(cols,data)=>'<div class="scroll"><table><tr>'+cols.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+data.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function sampleByte(){
+ const val=$('v').valueAsNumber,pos=$('i').valueAsNumber;
+ if(![val,pos].every(a=>Number.isInteger(a)&&a>=0&&a<=255))return el('results','<p>Enter integers from 0 to 255.</p>');
+ const good=pos<8,m=good?1<<pos:0;
+ function bits(v){return v.toString(2).padStart(8,"0").split('').map((t,i)=>i===7-pos?'<mark>'+t+'</mark>':t).join('');}
+ function row(label,v){return [label,bits(v),'0x'+v.toString(16).padStart(2,"0").toUpperCase(),v];}
+ let data=[row('value',val)];if(good)data.push(row('mask',m));data.push(row('bit_set',val|m),row('bit_clear',val&~m),row('bit_toggle',val^m));
+ el('results',table(['Operand','Binary','Hex','Decimal'],data)+'<p class="tag">bit_is_set = '+Boolean(val&m)+'</p><p>'+(good?'Each change affects only the highlighted position. A second toggle restores the original byte.':'The guard returns before the shift. No mask is generated. Each transformation returns the input byte.')+'</p>');
+}
+$('invalid').onclick=()=>{$('i').value=8;sampleByte()};$('back').onclick=()=>{$('v').value=165;$('i').value=5;sampleByte()};
+for(let a of ['v','i'])$(a).oninput=sampleByte;sampleByte();
+function opts(x){return x.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')}
+el('event',opts(evidence.events));el('state',opts(evidence.states));$('state').value='2';$('event').value='2';
+for(let a of ['event','state'])$(a).onchange=()=>el('decision','');
+$('probe').onclick=()=>{let s=+$('state').value,e=+$('event').value,result=evidence.matrix[s][e];el('decision',table(['Before','Event','After','Accepted'],[[evidence.states[s],evidence.events[e],result||evidence.states[s],+!!result]])+'<p>'+(result?'A rule matched both the current state and the incoming event.':'No matching rule. The state stays unchanged.')+'</p>')};
+const reasons=['Start in OFF. A power-on event brings the model to IDLE.','START in IDLE is permitted.','A second START has no transition from RUNNING. The request is recorded.','A fault report is valid. The device enters ERROR.','START in ERROR has no matching rule. Recovery is required.','RESET clears the modeled fault and returns to IDLE.','A new START succeeds after recovery.','STOP ends execution and returns to IDLE.','POWER_OFF returns the state machine to OFF.'];
+function viewStep(i){
+ let row=evidence.data[0][i],rid=evidence.data[2][0][0];
+ document.querySelectorAll('#steps button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ el('one','<p><b>Step '+(i+1)+' &nbsp; / &nbsp; '+row[1]+'</b></p><p>'+reasons[i]+'</p><figure><figcaption>CSV file</figcaption><pre>'+row.join(',')+'</pre><figcaption>SQLite row</figcaption><pre>'+rid+','+row.join(',')+'</pre></figure><p>'+(row[4]?'The rejected-events query filters this row out.':'The group ('+row[2]+', '+row[1]+') gains one rejection.')+'</p>')
+}
+evidence.data[0].forEach((row,i)=>{let b=document.createElement('button');b.textContent=i+1;b.onclick=()=>viewStep(i);$('steps').appendChild(b)});viewStep(2);
+function compare(){
+ const n=$('sample').selectedIndex,s=[evidence.data,evidence.alt,evidence.noerrors][n];
+ const hist=n===0?evidence.alt[2].slice(1):s[2];
+ el('summary','<p><b>Query 2 &nbsp; / &nbsp; Latest rejections</b></p>'+(s[1].length?table(['state_before','event_name','rejections'],s[1]):'<p>No matching rows.</p>')+'<p><b>Query 3 &nbsp; / &nbsp; Saved runs</b></p>'+table(['run_id','attempts','accepted','rejected'],hist)+'<p>Manual observations in the database &nbsp; <b>'+s[3].length+'</b></p>')
+}
+$('sample').onchange=compare;compare();
+</script></body></html>
