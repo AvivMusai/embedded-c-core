@@ -85,4 +85,22 @@ test: $(TEST_TARGETS)
 	./$(CRC8_TEST)
 
 clean:
-	rm -f $(TEST_TARGETS)
+	rm -f $(TEST_TARGETS) build/device_log
+
+# Host-only Project Orion demo. Preserve recorded runs across clean builds.
+PYTHON ?= python3
+DEMO_SOURCES := demo/device_log.c src/command_parser.c src/device_fsm.c
+DEMO_HEADERS := include/command_parser.h include/device_fsm.h
+
+.PHONY: demo report
+
+demo: build/device_log
+	$(PYTHON) demo/run.py
+	$(PYTHON) demo/report.py
+
+build/device_log: $(DEMO_SOURCES) $(DEMO_HEADERS)
+	mkdir -p build
+	$(CC) $(CFLAGS) $(CPPFLAGS) $(DEMO_SOURCES) -o $@
+
+report:
+	$(PYTHON) demo/report.py

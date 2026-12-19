@@ -3,6 +3,48 @@
 A collection of low-level C components designed to practice and demonstrate
 embedded software development concepts.
 
+## Project Orion
+
+The [host demo](demo/) connects the command parser and device state machine.
+It logs each event to CSV and imports the log into SQLite for analysis. The
+[Arduino Uno R3 firmware](Orion-UNO-LED/) controls the built-in LED independently.
+The two LED results in [the observations file](demo/led_observations.csv) came
+from visual checks on the board. The host demo does not send commands to the LED.
+
+### Run the host demo
+
+From the repository root, use GCC, Make, Python 3.8+ and the Python
+`sqlite3` module with SQLite 3.24 or later. No Arduino is required.
+
+```sh
+make test
+make demo
+make report
+```
+
+- `make test` runs the six C test programs.
+- `make demo` reads [commands.txt](demo/commands.txt), writes a timestamped
+  CSV in `build/logs/`, imports it into `build/device.db` and prints the report.
+- `make report` runs the [four SQL queries](demo/queries.sql) without adding a run.
+  Before the first run it reads the [sample database](examples/device.db).
+  You can also run `python3 demo/report.py` or `py demo\report.py` on Windows.
+
+The [sample report](examples/report.txt) shows nine events, seven accepted
+and two rejected. Both rejected START requests preserve the previous state,
+once in RUNNING and once in ERROR. The [schema](demo/schema.sql) identifies each
+event by the pair `(run_id, step)`. Repeating the demo retains earlier runs
+and updates the two manual observations by test ID.
+
+### Build the two AVR examples
+
+With AVR-GCC, AVR Libc and AVR Binutils installed, run the following commands
+from the repository root to generate the firmware images without flashing a board.
+
+```sh
+make -C Orion-UNO-LED on
+make -C Orion-UNO-LED blink
+```
+
 ## Ring Buffer
 
 The first component is a fixed-capacity byte ring buffer implemented without
@@ -103,6 +145,9 @@ corruption in byte-oriented communication.
 
 ```text
 embedded-c-core/
+├── demo/             # Host logger, importer and SQL
+├── examples/         # Sample CSV, SQLite database and report
+├── Orion-UNO-LED/    # Independent AVR firmware examples
 ├── include/
 │   ├── bit_utils.h
 │   ├── checksum.h

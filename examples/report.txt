@@ -1,0 +1,27 @@
+Reading examples/device.db
+
+1. Read the latest run in execution order.
+step | event_name | state_before | state_after | accepted
+1 | POWER_ON | OFF | IDLE | 1
+2 | START | IDLE | RUNNING | 1
+3 | START | RUNNING | RUNNING | 0
+4 | FAULT | RUNNING | ERROR | 1
+5 | START | ERROR | ERROR | 0
+6 | RESET | ERROR | IDLE | 1
+7 | START | IDLE | RUNNING | 1
+8 | STOP | RUNNING | IDLE | 1
+9 | POWER_OFF | IDLE | OFF | 1
+
+2. For each state, which events were rejected in that run?
+state_before | event_name | rejections
+ERROR | START | 1
+RUNNING | START | 1
+
+3. Compare all saved runs, including those without any rejections.
+run_id | attempts | accepted_count | rejected_count
+20261218T171855417969Z | 9 | 7 | 2
+
+4. Compare the expected behaviour with the two manual observations.
+test_id | firmware | expected | observed | result
+1 | led_on.c | STEADY_ON | STEADY_ON | PASS
+2 | main.c | BLINK | BLINK | PASS
